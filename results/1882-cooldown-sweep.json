@@ -1,0 +1,95 @@
+{
+  "config": {
+    "cooldown_ticks": 5,
+    "hosts": 1,
+    "pair": [
+      "set_fan_profile_auto",
+      "set_fan_profile_max"
+    ],
+    "policy": "default",
+    "runbook_pool": 12,
+    "seed": 7,
+    "ticks": 40
+  },
+  "cooldown": {
+    "admits_per_host": {
+      "pair_alternation": 14,
+      "rotation": 40,
+      "single": 8
+    },
+    "admits_per_host_cooldown_arm": {
+      "pair_alternation": 8,
+      "rotation": 8,
+      "single": 8
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.cooldown_rotation --seed 7 --ticks 40 --cooldowns 3,5,10 --out results/1882-cooldown-sweep.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T14:29:21Z",
+    "wall_s": 0.041
+  },
+  "sweep": {
+    "10": {
+      "admits_per_host": {
+        "pair_alternation": 8,
+        "rotation": 40,
+        "single": 4
+      },
+      "admits_per_host_cooldown_arm": {
+        "pair_alternation": 4,
+        "rotation": 4,
+        "single": 4
+      },
+      "verify_full_ok": {
+        "default_gate": true,
+        "per_host_cooldown": true
+      }
+    },
+    "3": {
+      "admits_per_host": {
+        "pair_alternation": 20,
+        "rotation": 40,
+        "single": 14
+      },
+      "admits_per_host_cooldown_arm": {
+        "pair_alternation": 14,
+        "rotation": 14,
+        "single": 14
+      },
+      "verify_full_ok": {
+        "default_gate": true,
+        "per_host_cooldown": true
+      }
+    },
+    "5": {
+      "admits_per_host": {
+        "pair_alternation": 14,
+        "rotation": 40,
+        "single": 8
+      },
+      "admits_per_host_cooldown_arm": {
+        "pair_alternation": 8,
+        "rotation": 8,
+        "single": 8
+      },
+      "verify_full_ok": {
+        "default_gate": true,
+        "per_host_cooldown": true
+      }
+    }
+  },
+  "verify_full_ok": {
+    "default_gate": true,
+    "per_host_cooldown": true
+  }
+}

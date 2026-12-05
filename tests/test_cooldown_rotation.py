@@ -39,3 +39,17 @@ def test_cli_writes_json(tmp_path):
     data = json.loads(out.read_text())
     assert "started_at" in data["provenance"]
     assert "pair_alternation" in data["cooldown"]["admits_per_host"]
+
+
+def test_sweep_closed_form():
+    sw = simulate(7, 40, [3, 5, 10])["sweep"]
+    assert [sw[c]["admits_per_host"]["pair_alternation"] for c in ("3", "5", "10")] == [20, 14, 8]
+    assert [sw[c]["admits_per_host"]["single"] for c in ("3", "5", "10")] == [14, 8, 4]
+    assert all(all(sw[c]["verify_full_ok"].values()) for c in sw)
+    assert "sweep" not in simulate(7, 40)
+
+
+def test_cli_sweep(tmp_path):
+    out = tmp_path / "s.json"
+    assert main(["--ticks", "10", "--cooldowns", "3,5", "--out", str(out)]) == 0
+    assert set(json.loads(out.read_text())["sweep"]) == {"3", "5"}

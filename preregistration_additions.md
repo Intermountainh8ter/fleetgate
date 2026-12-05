@@ -461,3 +461,15 @@ Falsifier: pair-alternation admits outside 14 to 18, rotation admits at or below
 Implementation note (written before the run): new module fleetgate.cooldown_rotation; the per-host arm is a wrapper that denies any proposal on a host that had any recorded execution within cooldown_ticks, in front of the unchanged Policy. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. /cooldown/admits_per_host/pair_alternation was 14, inside the range 14 to 18 but not equal to 16. Single was 8, rotation 40, and the per-host cooldown arm admitted 8 in every pattern; both audit logs verified. Alternating two runbooks one per tick means each one is proposed only every second tick, so after an admit at tick t the same runbook is next proposed at t+4 (denied) and t+6 (admitted), not t+5; the admit period is 6 ticks rather than 5, giving 14 not 16. The design was not changed to fit the result.
+
+## 2026-12-05T14:28:09Z cooldown-sweep proposal:ada0c95c305cb9a3308d5add826e8b90be66d8527eeaa644d49a6b666c989aad
+
+Hypothesis: on a SIMULATED 40-host fleet (seed 7) with one proposal per tick against one unprotected worker host for 40 ticks, the default gate's admitted executions for alternation of the rollback pair (set_fan_profile_auto/set_fan_profile_max) follow admit period 2*ceil(c/2): 20 at cooldown_ticks 3, 14 at 5 and 8 at 10; the repeated-single pattern follows period c (14, 8, 4); every audit log verifies.
+
+Metric: /sweep/10/admits_per_host/pair_alternation. Expected: equals 8 (pair alternation 20 at 3 and 14 at 5; single 14, 8, 4).
+
+Falsifier: pair-alternation admits differing from 20, 14 or 8 at cooldown_ticks 3, 5 or 10, single admits differing from 14, 8 or 4, or any audit log failing verify_full.
+
+Implementation note (written before the run): cooldown_rotation gains a --cooldowns option (comma list); the output then adds a "sweep" object keyed by cooldown_ticks. Default output without the option is unchanged. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /sweep/10/admits_per_host/pair_alternation was 8; pair alternation was 20 at cooldown_ticks 3 and 14 at 5; single was 14, 8 and 4 at 3, 5 and 10; rotation was 40 at every setting. Every audit log passed verify_full. The design was not changed to fit the result.

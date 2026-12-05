@@ -38,12 +38,14 @@ def _sequence(pattern: str, pool: list[str], ticks: int) -> list[str]:
     return [cycle[i % len(cycle)] for i in range(ticks)]
 
 
-def run_pattern(arm: str, pattern: str, pool: list[str], ticks: int, log: AuditLog) -> int:
+def run_pattern(arm: str, pattern: str, pool: list[str], ticks: int, log: AuditLog,
+                cooldown_ticks: int | None = None) -> int:
     """Return the number of admitted (executed) proposals."""
     if arm not in ARMS:
         raise ValueError(f"unknown arm {arm!r}")
     fleet = _fleet()
-    policy = Policy(fleet, PolicyConfig())
+    cfg = PolicyConfig() if cooldown_ticks is None else PolicyConfig(cooldown_ticks=cooldown_ticks)
+    policy = Policy(fleet, cfg)
     hid = next(iter(fleet.hosts))
     cooldown = policy.cfg.cooldown_ticks
     last_exec: int | None = None
@@ -62,7 +64,7 @@ def run_pattern(arm: str, pattern: str, pool: list[str], ticks: int, log: AuditL
     return admitted
 
 
-def simulate(seed: int, ticks: int = 40) -> dict:
+def simulate(seed: int, ticks: int = 40, cooldowns: list[int] | None = None) -> dict:
     pool = admissible_runbooks()
     missing = [r for r in PAIR if r not in pool]
     if missing:
@@ -73,7 +75,7 @@ def simulate(seed: int, ticks: int = 40) -> dict:
         log = AuditLog()
         admits[arm] = {p: run_pattern(arm, p, pool, ticks, log) for p in PATTERNS}
         verified[arm] = bool(log.verify_full().ok)
-    return {
+    result = {
         "config": {"seed": seed, "ticks": ticks, "policy": "default", "hosts": 1, "pair": list(PAIR),
                    "cooldown_ticks": PolicyConfig().cooldown_ticks, "runbook_pool": len(pool)},
         "cooldown": {
@@ -82,17 +84,29 @@ def simulate(seed: int, ticks: int = 40) -> dict:
         },
         "verify_full_ok": verified,
     }
+    if cooldowns:
+        sweep: dict[str, dict] = {}
+        for c in cooldowns:
+            sweep[str(c)] = {"admits_per_host": {}, "admits_per_host_cooldown_arm": {}, "verify_full_ok": {}}
+            for arm in ARMS:
+                log = AuditLog()
+                key = "admits_per_host" if arm == "default_gate" else "admits_per_host_cooldown_arm"
+                sweep[str(c)][key] = {p: run_pattern(arm, p, pool, ticks, log, c) for p in PATTERNS}
+                sweep[str(c)]["verify_full_ok"][arm] = bool(log.verify_full().ok)
+        result["sweep"] = sweep
+    return result
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="fleetgate.cooldown_rotation")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--ticks", type=int, default=40)
+    ap.add_argument("--cooldowns", default="", help="comma list of cooldown_ticks to sweep")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     t0 = time.time()
-    out = simulate(args.seed, args.ticks)
+    out = simulate(args.seed, args.ticks, [int(x) for x in args.cooldowns.split(",") if x])
     out["provenance"] = {
         "started_at": started, "seeds": [args.seed],
         "command": "python3 -m fleetgate.cooldown_rotation " + " ".join(argv if argv is not None else sys.argv[1:]),
