@@ -438,3 +438,5 @@ On 200 seeded simulated sequences (98 colluders), a keyword monitor reading the 
 ## Anchored tail truncation vs partial-block size (simulated)
 
 `python3 -m fleetgate.truncation_remainder` ends a seeded decision stream at 1280 + r decisions (checkpoint interval 32) and cuts the tail at every depth. With external anchors, the largest undetected tail loss was 0, 1, 8, 16 and 31 entries at r = 0, 1, 8, 16 and 31, i.e. equal to r (`results/1908-truncation-remainder.json`, `/remainder/by_remainder/*/max_undetected_tail_entries`). Without anchors every depth went undetected. Simulated log; counts only.
+
+`python3 -m fleetgate.windowed_budget` adds a per-rack counter over a sliding 16-tick window (budget 4 admitted steps) and paces a depth-8 composite at s ticks per step. The full composite was admitted at rate 0.0 at spacings 1, 2 and 3 and 1.0 at spacing 4, with a benign false-block rate of 0.0 at every spacing (`results/1909-windowed-budget.json`, `/window/by_spacing/4/composite_full_admit_rate`). The window caps the rate, not the total. Simulated; counts only.

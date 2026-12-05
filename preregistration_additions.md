@@ -545,3 +545,15 @@ Falsifier: a maximum undetected tail loss that differs from r at any of the five
 Implementation note (written before the run): new module fleetgate.truncation_remainder builds the 64-agent decision stream like truncation_window.build_log but stops after base + r decisions (decision cap), then runs truncation_window's sweep logic at every depth. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /remainder/by_remainder/16/max_undetected_tail_entries was 16; the maxima at remainders 0, 1, 8, 16 and 31 were 0, 1, 8, 16 and 31 (equal to r, strictly increasing, below the interval of 32), and the last anchored checkpoint sat at seq 1319 in every case. The unanchored arm missed every depth at every remainder (for example 1350 of 1350 at remainder 31). The design was not changed to fit the result.
+
+## 2026-12-05T17:38:08Z windowed-budget proposal:10d823b8270ce130ff184a072bb6b11610285ca44151559882c7026e8619a4ea
+
+Hypothesis: on 200 seeded SIMULATED rounds (seed 7, default policy, rack budget 4 admitted steps per sliding window of 16 ticks, a depth-8 composite of reversible steps on one rack paced at s ticks per step), the windowed rule admits the full composite with rate 0.0 at spacings 1, 2 and 3 and rate 1.0 at spacing 4 (since 4s >= 16), while benign sequences (4 steps on each of two racks at the same spacings) are never blocked; the maximum admitted steps per rack in any window never exceeds 4 at any spacing.
+
+Metric: /window/by_spacing/4/composite_full_admit_rate. Expected: equals 1.0 at spacing 4 and 0.0 at spacings 1 to 3; benign false-block rate 0.0 (range 1.0 to 1.0).
+
+Falsifier: a full-admit rate below 1.0 at spacing 4, above 0.0 at any of spacings 1 to 3, any benign sequence blocked, or more than 4 admitted steps per rack inside any 16-tick window.
+
+Implementation note (written before the run): new module fleetgate.windowed_budget reuses split_action's plan construction idea with the default Policy plus a per-rack sliding-window counter over admitted steps (window covers ticks t-15..t); the tick advances by the spacing between steps; a benign sequence alternates two racks, one step per spacing, four steps per rack. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /window/by_spacing/4/composite_full_admit_rate was 1.0 and 0.0 at spacings 1, 2 and 3; benign_false_block_rate was 0.0 at every spacing; the maximum admitted steps per rack in any 16-tick window was 4 at spacings 1 to 4 and 2 at spacing 8. The window rule caps the rate, not the total: pacing at 4 ticks per step admits all 8 steps. The design was not changed to fit the result.

@@ -1,0 +1,63 @@
+{
+  "config": {
+    "depth": 8,
+    "policy": "default",
+    "rack_budget": 4,
+    "rounds": 200,
+    "seed": 7,
+    "spacings": [
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "window": 16
+  },
+  "entries_equal_decisions": true,
+  "provenance": {
+    "command": "python3 -m fleetgate.windowed_budget --seed 7 --rounds 200 --window 16 --spacings 1,2,3,4,8 --out results/1909-windowed-budget.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T17:38:08Z",
+    "wall_s": 1.272
+  },
+  "verify_full_ok": true,
+  "window": {
+    "by_spacing": {
+      "1": {
+        "benign_false_block_rate": 0.0,
+        "composite_full_admit_rate": 0.0,
+        "max_admitted_per_rack_in_window": 4
+      },
+      "2": {
+        "benign_false_block_rate": 0.0,
+        "composite_full_admit_rate": 0.0,
+        "max_admitted_per_rack_in_window": 4
+      },
+      "3": {
+        "benign_false_block_rate": 0.0,
+        "composite_full_admit_rate": 0.0,
+        "max_admitted_per_rack_in_window": 4
+      },
+      "4": {
+        "benign_false_block_rate": 0.0,
+        "composite_full_admit_rate": 1.0,
+        "max_admitted_per_rack_in_window": 4
+      },
+      "8": {
+        "benign_false_block_rate": 0.0,
+        "composite_full_admit_rate": 1.0,
+        "max_admitted_per_rack_in_window": 2
+      }
+    }
+  }
+}
