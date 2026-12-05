@@ -426,3 +426,7 @@ truncated logs per policy and fleet size, and no real fsync was timed.
 ### Per-agent audit query cost (simulated, iteration 530)
 
 Counts only, from `results/530-audit-query-cost.json` (seed 7, 20 decisions per agent, 50 queried agents per fleet size). At 1000 agents a verified full-chain scan reads 20625 records and uses 60000 SHA-256 operations per query; a per-agent index plus Merkle-proof verification reads 20.0 records and uses 140.0 operations, and both return identical record sets. Full-scan records grow 100.12135922330097 times from 10 to 1000 agents. Simulated logs; no wall-clock claim. Reproduce: `PYTHONPATH=src python3 -m fleetgate.audit_query_cost --seed 7 --out results/530-audit-query-cost.json`.
+
+### Shared versus per-agent audit logs (simulated, iteration 1845)
+
+Counts only, from `results/1845-shard-audit.json` (seed 7, colluding groups of 4 agents, per-agent cap 3 units, rack budget 4 units). At 1000 agents, replay of per-agent logs detected 0.0 of the 250 cross-agent overdraws and replay of the shared log detected 1.0; all logs passed `verify_full`. Verifying all shards took 3000 SHA-256 operations against 8952 for the shared log (ratio 0.3351206434316354), so the pre-registered 0.9 to 1.1 ratio was refuted; shards of 3 entries never reach a checkpoint. Simulated logs; no wall-clock claim. Reproduce: `PYTHONPATH=src python3 -m fleetgate.shard_audit --seed 7 --out results/1845-shard-audit.json`.
