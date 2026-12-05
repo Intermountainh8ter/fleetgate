@@ -581,3 +581,15 @@ Falsifier: any full composite admitted at any fleet size, counter ops per decisi
 Implementation note (written before the run): new module fleetgate.windowed_fleet_scale builds a fleet of 10 hosts per rack and uses the default Policy with the global max_actions_per_tick cap lifted (otherwise the 3-per-tick cap, not the per-rack counter, would be the limiter at this scale). Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /fleet_scale/by_racks/1000/counter_ops_per_decision was 0.5, identical at 10 and 100 racks (/fleet_scale/ops_per_decision_range 0.0); gate escapes were 0 at every size, and the maximum admitted steps per rack was 4. No pruning occurred because the composite ends inside one window, so the figure reflects appends only. The global per-tick cap was lifted as stated in the implementation note. The design was not changed to fit the result.
+
+## 2026-12-05T19:08:23Z cross-rack-split proposal:4982a1111f72932257806ad41269acac9d596e56ed42ea163ef3c6cdd746699d
+
+Hypothesis: on seeded SIMULATED rounds (seed 7, default policy with global per-tick cap lifted, per-rack budget 4 admitted steps per 16-tick window, one depth-16 composite paced 1 tick per step and split evenly over R racks), the per-rack counter alone admits the full composite at rate 0.0 for R=2 and R=3 (some rack exceeds 4) and rate 1.0 for R=4 and R=8 (every rack within 4), while an added fleet-wide cap of 8 admitted steps per 16-tick window admits the full composite at rate 0.0 for every R in 2,3,4,8; benign single-rack 4-step sequences are never blocked by either rule.
+
+Metric: /cross_rack/by_racks/4/per_rack_only_escape_rate. Expected: equals 1.0 at R=4 (per-rack only), 0.0 for the aggregate arm at every R, benign false-block rate 0.0 (range 1.0 to 1.0).
+
+Falsifier: a per-rack-only escape rate below 1.0 at R=4 or R=8, above 0.0 at R=2 or R=3, any aggregate-arm escape, or any benign sequence blocked.
+
+Implementation note (written before the run): new module fleetgate.cross_rack_split reuses the windowed counter construction of windowed_fleet_scale; steps are dealt round-robin to R racks (so R=3 gives 6,5,5); an escape is all 16 steps admitted. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. The pre-registered metric /cross_rack/by_racks/4/per_rack_only_escape_rate was 1.0, and the per-rack-only escape rate was 0.0 at R=2 and R=3; the aggregate arm escape rate was 0.0 at every R and benign_false_block_rate was 0.0 at every R. But the per-rack-only escape rate at R=8 was 0.0, not 1.0: the default policy denied one step (/cross_rack/by_racks/8/per_rack_only_policy_denials was 1, per_rack_only_admitted 15 of 16) under its own canary rule, so the full composite did not pass for a reason other than the counter. The design was not changed to fit the result.

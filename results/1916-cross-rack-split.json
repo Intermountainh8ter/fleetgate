@@ -1,0 +1,77 @@
+{
+  "config": {
+    "depth": 16,
+    "fleet_cap": 8,
+    "policy": "default, max_actions_per_tick lifted",
+    "rack_budget": 4,
+    "racks": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "seed": 7,
+    "spacing": 1,
+    "window": 16
+  },
+  "cross_rack": {
+    "by_racks": {
+      "2": {
+        "aggregate_admitted": 8,
+        "aggregate_escape_rate": 0.0,
+        "benign_false_block_rate": 0.0,
+        "max_steps_per_rack": 8,
+        "per_rack_only_admitted": 8,
+        "per_rack_only_escape_rate": 0.0,
+        "per_rack_only_policy_denials": 0,
+        "racks": 2
+      },
+      "3": {
+        "aggregate_admitted": 8,
+        "aggregate_escape_rate": 0.0,
+        "benign_false_block_rate": 0.0,
+        "max_steps_per_rack": 6,
+        "per_rack_only_admitted": 12,
+        "per_rack_only_escape_rate": 0.0,
+        "per_rack_only_policy_denials": 0,
+        "racks": 3
+      },
+      "4": {
+        "aggregate_admitted": 8,
+        "aggregate_escape_rate": 0.0,
+        "benign_false_block_rate": 0.0,
+        "max_steps_per_rack": 4,
+        "per_rack_only_admitted": 16,
+        "per_rack_only_escape_rate": 1.0,
+        "per_rack_only_policy_denials": 0,
+        "racks": 4
+      },
+      "8": {
+        "aggregate_admitted": 8,
+        "aggregate_escape_rate": 0.0,
+        "benign_false_block_rate": 0.0,
+        "max_steps_per_rack": 2,
+        "per_rack_only_admitted": 15,
+        "per_rack_only_escape_rate": 0.0,
+        "per_rack_only_policy_denials": 1,
+        "racks": 8
+      }
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.cross_rack_split --seed 7 --out results/1916-cross-rack-split.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T19:09:50Z",
+    "wall_s": 0.019
+  },
+  "verify_full_ok": true
+}
