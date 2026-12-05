@@ -26,9 +26,9 @@ RACK_BUDGET = 4
 REQUESTS = 3
 
 
-def _events(n_agents: int, rng: random.Random) -> list[dict]:
+def _events(n_agents: int, rng: random.Random, requests: int = REQUESTS) -> list[dict]:
     ev = [{"agent": a, "rack": a // GROUP, "units": 1, "verdict": "ALLOW"}
-          for a in range(n_agents) for _ in range(REQUESTS)]
+          for a in range(n_agents) for _ in range(requests)]
     rng.shuffle(ev)
     return ev
 
@@ -53,9 +53,9 @@ def _count_verify(logs: list[AuditLog]) -> tuple[int, bool]:
     return counter.calls, ok
 
 
-def _one(n_agents: int, seed: int) -> dict:
+def _one(n_agents: int, seed: int, requests: int = REQUESTS) -> dict:
     rng = random.Random(seed * 1_000_003 + n_agents)
-    ev = _events(n_agents, rng)
+    ev = _events(n_agents, rng, requests)
     shared = AuditLog()
     shards = [AuditLog() for _ in range(n_agents)]
     for e in ev:
@@ -84,11 +84,11 @@ def _one(n_agents: int, seed: int) -> dict:
     }
 
 
-def simulate(seed: int, sizes: tuple[int, ...] = FLEET_SIZES) -> dict:
-    rows = {str(n): _one(n, seed) for n in sizes}
+def simulate(seed: int, sizes: tuple[int, ...] = FLEET_SIZES, requests: int = REQUESTS) -> dict:
+    rows = {str(n): _one(n, seed, requests) for n in sizes}
     return {
         "config": {"group_size": GROUP, "per_agent_cap": AGENT_CAP, "rack_budget": RACK_BUDGET,
-                   "requests_per_agent": REQUESTS, "fleet_sizes": list(sizes)},
+                   "requests_per_agent": requests, "fleet_sizes": list(sizes)},
         "per_fleet_size": rows,
         "detection_rate_by_arm": {
             "per_shard_replay": {k: v["per_shard_rate"] for k, v in rows.items()},
@@ -101,11 +101,12 @@ def simulate(seed: int, sizes: tuple[int, ...] = FLEET_SIZES) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="fleetgate.shard_audit")
     ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--requests", type=int, default=REQUESTS)
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     t0 = time.time()
-    out = simulate(args.seed)
+    out = simulate(args.seed, requests=args.requests)
     out["provenance"] = {
         "started_at": started, "seeds": [args.seed],
         "command": "PYTHONPATH=src python3 -m fleetgate.shard_audit "

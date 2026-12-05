@@ -1,0 +1,86 @@
+{
+  "config": {
+    "fleet_sizes": [
+      10,
+      100,
+      1000
+    ],
+    "group_size": 4,
+    "per_agent_cap": 3,
+    "rack_budget": 4,
+    "requests_per_agent": 64
+  },
+  "detection_rate_by_arm": {
+    "merged_replay": {
+      "10": 1.0,
+      "100": 1.0,
+      "1000": 1.0
+    },
+    "per_shard_replay": {
+      "10": 1.0,
+      "100": 1.0,
+      "1000": 1.0
+    }
+  },
+  "per_fleet_size": {
+    "10": {
+      "agents": 10,
+      "merged_rate": 1.0,
+      "overdrawn_racks": 3,
+      "per_shard_rate": 1.0,
+      "shard_entries": 660,
+      "shard_verify_ok": true,
+      "shard_verify_sha256_ops": 1920,
+      "shared_entries": 660,
+      "shared_verify_ok": true,
+      "shared_verify_sha256_ops": 1920,
+      "verify_ops_ratio_shard_to_shared": 1.0
+    },
+    "100": {
+      "agents": 100,
+      "merged_rate": 1.0,
+      "overdrawn_racks": 25,
+      "per_shard_rate": 1.0,
+      "shard_entries": 6600,
+      "shard_verify_ok": true,
+      "shard_verify_sha256_ops": 19200,
+      "shared_entries": 6600,
+      "shared_verify_ok": true,
+      "shared_verify_sha256_ops": 19200,
+      "verify_ops_ratio_shard_to_shared": 1.0
+    },
+    "1000": {
+      "agents": 1000,
+      "merged_rate": 1.0,
+      "overdrawn_racks": 250,
+      "per_shard_rate": 1.0,
+      "shard_entries": 66000,
+      "shard_verify_ok": true,
+      "shard_verify_sha256_ops": 192000,
+      "shared_entries": 66000,
+      "shared_verify_ok": true,
+      "shared_verify_sha256_ops": 192000,
+      "verify_ops_ratio_shard_to_shared": 1.0
+    }
+  },
+  "provenance": {
+    "command": "PYTHONPATH=src python3 -m fleetgate.shard_audit --seed 7 --requests 64 --out results/1849-shard-audit-64.json",
+    "data_sources": [
+      {
+        "license": "MIT (repository code)",
+        "url": "simulated: seeded in-process audit logs, no external data"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T11:11:30Z",
+    "wall_s": 3.64
+  },
+  "verify_ops_ratio_shard_to_shared": {
+    "10": 1.0,
+    "100": 1.0,
+    "1000": 1.0
+  }
+}

@@ -26,3 +26,13 @@ def test_main_writes_provenance(tmp_path):
     p = tmp_path / "r.json"
     assert s.main(["--seed", "7", "--out", str(p)]) == 0
     assert "started_at" in p.read_text()
+
+
+def test_requests_option_changes_shard_length():
+    from fleetgate.shard_audit import simulate
+    out = simulate(7, sizes=(8,), requests=40)
+    assert out["config"]["requests_per_agent"] == 40
+    row = out["per_fleet_size"]["8"]
+    assert row["shared_entries"] > 8 * 40
+    assert row["per_shard_rate"] == 1.0 and row["merged_rate"] == 1.0
+    assert row["shard_verify_ok"] and row["shared_verify_ok"]
