@@ -1,0 +1,75 @@
+{
+  "config": {
+    "agents": 61,
+    "hosts": 40,
+    "intervals": [
+      8,
+      32,
+      128
+    ],
+    "policy": "default",
+    "seed": 7,
+    "ticks": 21
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.truncation_window --seed 7 --ticks 21 --agents 61 --intervals 8,32,128 --out results/1907-partial-tail.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T17:20:28Z",
+    "wall_s": 51.036
+  },
+  "truncation": {
+    "by_interval": {
+      "128": {
+        "checkpoints": 10,
+        "decisions": 1281,
+        "depths_tested": 1290,
+        "empty_log_verifies_unanchored": true,
+        "empty_log_verifies_with_anchors": false,
+        "full_log_verifies_with_anchors": true,
+        "interval": 128,
+        "log_entries": 1291,
+        "max_undetected_tail_entries": 1,
+        "unanchored_max_undetected_tail_entries": 1290,
+        "unanchored_undetected_depth_count": 1290,
+        "undetected_depth_count": 1
+      },
+      "32": {
+        "checkpoints": 40,
+        "decisions": 1281,
+        "depths_tested": 1320,
+        "empty_log_verifies_unanchored": true,
+        "empty_log_verifies_with_anchors": false,
+        "full_log_verifies_with_anchors": true,
+        "interval": 32,
+        "log_entries": 1321,
+        "max_undetected_tail_entries": 1,
+        "unanchored_max_undetected_tail_entries": 1320,
+        "unanchored_undetected_depth_count": 1320,
+        "undetected_depth_count": 1
+      },
+      "8": {
+        "checkpoints": 160,
+        "decisions": 1281,
+        "depths_tested": 1440,
+        "empty_log_verifies_unanchored": true,
+        "empty_log_verifies_with_anchors": false,
+        "full_log_verifies_with_anchors": true,
+        "interval": 8,
+        "log_entries": 1441,
+        "max_undetected_tail_entries": 1,
+        "unanchored_max_undetected_tail_entries": 1440,
+        "unanchored_undetected_depth_count": 1440,
+        "undetected_depth_count": 1
+      }
+    }
+  }
+}
