@@ -533,3 +533,15 @@ Falsifier: a maximum undetected tail loss of 0 at any of intervals 8, 32, 128, a
 Implementation note (written before the run): reuses fleetgate.truncation_window unchanged, with agents 61 and ticks 21 so the decision count is not a multiple of any interval; a test is added for a log with a trailing partial block. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /truncation/by_interval/32/max_undetected_tail_entries was 1, as at intervals 8 and 128, equal to log_entries - 1 - last anchored seq in each case (1321 entries and last anchor at seq 1319 at interval 32). The loss is far below the interval because a checkpoint entry is appended after each full block, so the partial block here holds only the trailing decision entries after the last checkpoint. The unanchored arm missed every depth: 1320 of 1320 at interval 32, 1440 of 1440 at 8, 1290 of 1290 at 128. The design was not changed to fit the result.
+
+## 2026-12-05T17:27:46Z truncation-remainder proposal:453800ba62d7c28b1bd863debd758ced8c0fb697e137c478d84dddf441b98d9d
+
+Hypothesis: on a seeded SIMULATED log at checkpoint interval 32 (seed 7, default policy) with checkpoint anchors captured externally, ending the decision stream at 1280 + r decisions for r in {0, 1, 8, 16, 31} gives a maximum undetected tail loss under verify_full with anchors exactly equal to r (the decisions after the last anchored checkpoint), so the loss grows linearly with the partial-block size and stays below the interval; the unanchored arm misses every depth at every r.
+
+Metric: /remainder/by_remainder/16/max_undetected_tail_entries. Expected: equals 16 at remainder 16 (range 16 to 16).
+
+Falsifier: a maximum undetected tail loss that differs from r at any of the five remainders, a non-monotone series across r, or an unanchored arm that detects any truncation leaving a valid chain prefix.
+
+Implementation note (written before the run): new module fleetgate.truncation_remainder builds the 64-agent decision stream like truncation_window.build_log but stops after base + r decisions (decision cap), then runs truncation_window's sweep logic at every depth. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /remainder/by_remainder/16/max_undetected_tail_entries was 16; the maxima at remainders 0, 1, 8, 16 and 31 were 0, 1, 8, 16 and 31 (equal to r, strictly increasing, below the interval of 32), and the last anchored checkpoint sat at seq 1319 in every case. The unanchored arm missed every depth at every remainder (for example 1350 of 1350 at remainder 31). The design was not changed to fit the result.

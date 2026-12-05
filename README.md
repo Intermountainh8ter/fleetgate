@@ -434,3 +434,7 @@ Counts only, from `results/1845-shard-audit.json` (seed 7, colluding groups of 4
 ### Instruction-field leak (simulated)
 
 On 200 seeded simulated sequences (98 colluders), a keyword monitor reading the log's agent-written instruction field detected 98 of 98 colluders with the scripted phrase present and 0 of 98 with the field removed or paraphrased (`results/1902-instruction-leak.json`, `/collusion/keyword_monitor`). The decision-only replay detector flagged 98 of 98 with 0 false flags in all three arms. The monitor keywords and phrases share an author, so this is a construction check, not evidence about real monitors. Reproduce: `python3 -m fleetgate.instruction_leak --seed 7 --sequences 200 --base-rate 0.5 --out results/1902-instruction-leak.json`.
+
+## Anchored tail truncation vs partial-block size (simulated)
+
+`python3 -m fleetgate.truncation_remainder` ends a seeded decision stream at 1280 + r decisions (checkpoint interval 32) and cuts the tail at every depth. With external anchors, the largest undetected tail loss was 0, 1, 8, 16 and 31 entries at r = 0, 1, 8, 16 and 31, i.e. equal to r (`results/1908-truncation-remainder.json`, `/remainder/by_remainder/*/max_undetected_tail_entries`). Without anchors every depth went undetected. Simulated log; counts only.
