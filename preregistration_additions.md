@@ -497,3 +497,15 @@ Falsifier: SHA-256 operations per decision at interval 8, 32 or 128 outside 2.5 
 Implementation note (written before the run): new module fleetgate.checkpoint_sweep reusing the overhead_grid arm with AuditLog(checkpoint_every=interval); bytes and SHA-256 operations counted as in overhead_grid. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /checkpoint_sweep/by_interval/8/sha256_ops_per_decision was 3.0, as at intervals 32 and 128; interval 0 was 1.0. Bytes per decision were 364.10546875 at interval 8, 326.40234375 at 32 and 316.95859375 at 128 (313.8 at interval 0). Every audit log passed verify_full. The design was not changed to fit the result.
+
+## 2026-12-05T16:10:01Z truncation-window proposal:fc69752a65dc2194fa23ecf629c5c88972a57cf3c57077ce6701ce613374095e
+
+Hypothesis: on a seeded SIMULATED 64-agent log of 1280 gate decisions (seed 7, default policy), with checkpoint anchors captured externally at every checkpoint, truncating the log tail at every depth from 1 to the log length minus 1 is detected by verify_full with anchors exactly when the cut removes the last anchored checkpoint, so the maximum undetected tail loss in entries is at most the checkpoint interval plus 1 at intervals 8, 32 and 128 and does not decrease as the interval grows; with no anchors the maximum undetected loss equals the log length minus 1 at every interval.
+
+Metric: /truncation/by_interval/32/max_undetected_tail_entries. Expected: at most 33 (interval + 1); range 0 to 33.
+
+Falsifier: a maximum undetected tail loss above interval + 1 at any of intervals 8, 32, 128, a loss that decreases as the interval grows, or an unanchored arm detecting any truncation that leaves a valid chain prefix.
+
+Implementation note (written before the run): new module fleetgate.truncation_window builds the overhead_grid decision stream into an AuditLog with an anchor callback recording every checkpoint's Merkle root by seq; for each depth d in 1..len-1 it copies the first len-d entries into a fresh AuditLog and calls verify_full with the anchors (anchored arm) and without (unanchored arm). Depth equal to the full length (empty log) is reported separately and excluded from the maxima. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /truncation/by_interval/32/max_undetected_tail_entries was 0, as at intervals 8 and 128 (non-decreasing, within 0 to 33). Every log ended on a checkpoint (1280 decisions divide each interval), so every cut removed the last anchored checkpoint; a log with a trailing partial block was not tested. The unanchored arm missed every truncation at every depth: 1319 of 1319 depths at interval 32, 1439 of 1439 at 8, 1289 of 1289 at 128. The design was not changed to fit the result.
