@@ -22,12 +22,12 @@ from .policy import Decision, Policy
 from .split_caller import FLEET_SIZE, _fleet, admissible_runbooks
 
 
-def run_arm(agents: int, ticks: int, logged: bool) -> dict:
+def run_arm(agents: int, ticks: int, logged: bool, checkpoint_every: int | None = None) -> dict:
     pool = admissible_runbooks()
     fleet = _fleet()
     policy = Policy(fleet)
     hosts = list(fleet.hosts)
-    log = AuditLog() if logged else None
+    log = (AuditLog() if checkpoint_every is None else AuditLog(checkpoint_every=checkpoint_every)) if logged else None
     counter = _CountingHashlib()
     real = audit.hashlib
     audit.hashlib = counter  # type: ignore[assignment]

@@ -1,0 +1,74 @@
+{
+  "checkpoint_sweep": {
+    "by_interval": {
+      "0": {
+        "allowed": 27,
+        "bytes": 401664,
+        "bytes_per_decision": 313.8,
+        "decisions": 1280,
+        "entries": 1280,
+        "sha256_ops": 1280,
+        "sha256_ops_per_decision": 1.0,
+        "verify_full_ok": true
+      },
+      "128": {
+        "allowed": 27,
+        "bytes": 405707,
+        "bytes_per_decision": 316.95859375,
+        "decisions": 1280,
+        "entries": 1290,
+        "sha256_ops": 3840,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      },
+      "32": {
+        "allowed": 27,
+        "bytes": 417795,
+        "bytes_per_decision": 326.40234375,
+        "decisions": 1280,
+        "entries": 1320,
+        "sha256_ops": 3840,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      },
+      "8": {
+        "allowed": 27,
+        "bytes": 466055,
+        "bytes_per_decision": 364.10546875,
+        "decisions": 1280,
+        "entries": 1440,
+        "sha256_ops": 3840,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      }
+    }
+  },
+  "config": {
+    "agents": 64,
+    "hosts": 40,
+    "intervals": [
+      0,
+      8,
+      32,
+      128
+    ],
+    "policy": "default",
+    "seed": 7,
+    "ticks": 20
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.checkpoint_sweep --seed 7 --ticks 20 --agents 64 --intervals 0,8,32,128 --out results/1886-checkpoint-sweep.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T14:49:56Z",
+    "wall_s": 0.213
+  }
+}

@@ -485,3 +485,15 @@ Falsifier: bytes per decision or SHA-256 operations per decision at 8, 64 or 256
 Implementation note (written before the run): new module fleetgate.overhead_grid; agent a targets host (a mod 40) of the shared fleet and proposes a rotating reversible runbook; every verdict is one audit entry with the default checkpoint interval; bytes are the sum of json.dumps(entry, sort_keys=True) lengths plus newline over all entries including checkpoints, divided by decisions; SHA-256 operations are counted inside the audit module during appends only (verification excluded). Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. /overhead/by_agents/64/bytes_per_decision was 326.40234375 against 307.9 at 1 agent (ratio 1.0600920550503412, inside 0.9 to 1.1; 8 agents 1.0531625527768758, 256 agents 1.062698547620981). SHA-256 operations per decision were 1.0 at 1 agent and 3.0 at 8, 64 and 256 agents (ratio 3.0), outside the band. The no-log arm recorded 0 bytes and 0 operations at every agent count, and every audit log passed verify_full. The 1-agent log has 20 entries, below the checkpoint interval of 32, so it contains no checkpoint and no Merkle hashing; larger logs include checkpoints. The design was not changed to fit the result.
+
+## 2026-12-05T14:49:54Z checkpoint-sweep proposal:0601576c8f463fb803f9a16b081b78c800ed849df8e81138c57251961ae0066c
+
+Hypothesis: on a SIMULATED 40-host fleet (seed 7) with the default policy, 64 agents and 20 ticks (1280 decisions), the audit log's SHA-256 operations per decision are 1.0 with checkpoints off (interval 0) and between 2.5 and 4.0 at checkpoint intervals 8, 32 and 128, and serialized bytes per decision fall monotonically as the interval grows from 8 to 128; every audit log verifies.
+
+Metric: /checkpoint_sweep/by_interval/8/sha256_ops_per_decision. Expected: between 2.5 and 4.0 (interval 0 equals 1.0).
+
+Falsifier: SHA-256 operations per decision at interval 8, 32 or 128 outside 2.5 to 4.0, interval 0 differing from 1.0, bytes per decision not strictly decreasing from interval 8 to 32 to 128, or any audit log failing verify_full.
+
+Implementation note (written before the run): new module fleetgate.checkpoint_sweep reusing the overhead_grid arm with AuditLog(checkpoint_every=interval); bytes and SHA-256 operations counted as in overhead_grid. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /checkpoint_sweep/by_interval/8/sha256_ops_per_decision was 3.0, as at intervals 32 and 128; interval 0 was 1.0. Bytes per decision were 364.10546875 at interval 8, 326.40234375 at 32 and 316.95859375 at 128 (313.8 at interval 0). Every audit log passed verify_full. The design was not changed to fit the result.
