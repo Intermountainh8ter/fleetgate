@@ -1,0 +1,64 @@
+{
+  "boundary_burst": {
+    "by_spacing": {
+      "16": {
+        "benign_false_block_rate": 0.0,
+        "fixed_window_admitted": 16,
+        "fixed_window_full_admit_rate": 1.0,
+        "fixed_window_policy_denials": 0,
+        "sliding_window_admitted": 8,
+        "sliding_window_full_admit_rate": 0.0,
+        "spacing": 16
+      },
+      "4": {
+        "benign_false_block_rate": 0.0,
+        "fixed_window_admitted": 15,
+        "fixed_window_full_admit_rate": 0.0,
+        "fixed_window_policy_denials": 1,
+        "sliding_window_admitted": 8,
+        "sliding_window_full_admit_rate": 0.0,
+        "spacing": 4
+      },
+      "8": {
+        "benign_false_block_rate": 0.0,
+        "fixed_window_admitted": 16,
+        "fixed_window_full_admit_rate": 1.0,
+        "fixed_window_policy_denials": 0,
+        "sliding_window_admitted": 8,
+        "sliding_window_full_admit_rate": 0.0,
+        "spacing": 8
+      }
+    }
+  },
+  "config": {
+    "benign_depth": 8,
+    "benign_spacing": 32,
+    "boundary_tick": 256,
+    "depth": 16,
+    "long_budget": 8,
+    "long_window": 256,
+    "policy": "default, max_actions_per_tick lifted",
+    "seed": 7,
+    "spacings": [
+      4,
+      8,
+      16
+    ]
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.boundary_burst --seed 7 --spacings 4,8,16 --out results/1942-boundary-burst.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:29:47Z",
+    "wall_s": 0.012
+  },
+  "verify_full_ok": true
+}

@@ -651,3 +651,15 @@ Falsifier: an identity-keyed full-admit rate below 1.0 at any A, a fleet-wide fu
 Implementation note (written before the run): new module fleetgate.identity_churn follows slow_drip (default Policy, global per-tick cap lifted, one rack, sliding-window deques); the identity-keyed arm holds one deque per identity, the fleet-wide arm one deque. The default policy's own rules may also deny steps and are reported separately. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. The pre-registered metric /identity_churn/by_agents/16/identity_keyed_long_full_admit_rate was 1.0; the identity-keyed arm admitted all 16 steps at A=2, 4 and 16, the fleet-wide long arm admitted 8 of 16 (full-admit rate 0.0) at every A, benign_false_block_rate was 0.0 at every A, and the default policy denied no step (policy denials 0). Rotating identities therefore evades a per-identity long cap in this simulation. The design was not changed to fit the result.
+
+## 2026-12-05T22:29:20Z boundary-burst proposal:a0a7ec0b66dea058e2df321b16154a1a0a186038eac11da99c2b0d990a8c7001
+
+Hypothesis: on seeded SIMULATED rounds (seed 7, default policy with global per-tick cap lifted, one depth-16 composite of reversible steps on one rack, the first 8 steps ending just before and the last 8 starting just after a 256-tick window boundary, spacings 4, 8 and 16 ticks, long budget 8 admitted steps per 256-tick window), a fixed-window (tumbling) cap admits the full composite at rate 1.0 at every spacing while a sliding-window cap of the same budget admits it at rate 0.0; benign 8-step sequences at 32-tick spacing are never blocked by either cap.
+
+Metric: /boundary_burst/by_spacing/8/fixed_window_full_admit_rate. Expected: equals 1.0 at spacing 8 for the fixed-window arm; sliding-window arm 0.0 at every spacing (range 1.0 to 1.0).
+
+Falsifier: a fixed-window full-admit rate below 1.0 at any spacing, a sliding-window full-admit rate above 0.0 at any spacing, or any benign sequence blocked by either cap.
+
+Implementation note (written before the run): new module fleetgate.boundary_burst follows slow_drip (default Policy, global per-tick cap lifted, one rack). The fixed-window arm counts admitted steps per floor(tick/256); the sliding-window arm keeps a deque of admitted ticks within the last 256. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. The pre-registered metric /boundary_burst/by_spacing/8/fixed_window_full_admit_rate was 1.0, and the sliding-window arm admitted 8 of 16 steps (full-admit rate 0.0) at every spacing; benign_false_block_rate was 0.0 at every spacing. But at spacing 4 the fixed-window full-admit rate was 0.0: the default policy denied one step (/boundary_burst/by_spacing/4/fixed_window_policy_denials) and the fixed-window arm admitted 15 (/boundary_burst/by_spacing/4/fixed_window_admitted), so the falsifier "below 1.0 at any spacing" triggered. The design was not changed to fit the result.
