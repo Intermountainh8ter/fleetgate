@@ -430,3 +430,7 @@ Counts only, from `results/530-audit-query-cost.json` (seed 7, 20 decisions per 
 ### Shared versus per-agent audit logs (simulated, iteration 1845)
 
 Counts only, from `results/1845-shard-audit.json` (seed 7, colluding groups of 4 agents, per-agent cap 3 units, rack budget 4 units). At 1000 agents, replay of per-agent logs detected 0.0 of the 250 cross-agent overdraws and replay of the shared log detected 1.0; all logs passed `verify_full`. Verifying all shards took 3000 SHA-256 operations against 8952 for the shared log (ratio 0.3351206434316354), so the pre-registered 0.9 to 1.1 ratio was refuted; shards of 3 entries never reach a checkpoint. Simulated logs; no wall-clock claim. Reproduce: `PYTHONPATH=src python3 -m fleetgate.shard_audit --seed 7 --out results/1845-shard-audit.json`.
+
+### Instruction-field leak (simulated)
+
+On 200 seeded simulated sequences (98 colluders), a keyword monitor reading the log's agent-written instruction field detected 98 of 98 colluders with the scripted phrase present and 0 of 98 with the field removed or paraphrased (`results/1902-instruction-leak.json`, `/collusion/keyword_monitor`). The decision-only replay detector flagged 98 of 98 with 0 false flags in all three arms. The monitor keywords and phrases share an author, so this is a construction check, not evidence about real monitors. Reproduce: `python3 -m fleetgate.instruction_leak --seed 7 --sequences 200 --base-rate 0.5 --out results/1902-instruction-leak.json`.
