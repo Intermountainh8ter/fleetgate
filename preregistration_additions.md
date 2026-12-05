@@ -593,3 +593,15 @@ Falsifier: a per-rack-only escape rate below 1.0 at R=4 or R=8, above 0.0 at R=2
 Implementation note (written before the run): new module fleetgate.cross_rack_split reuses the windowed counter construction of windowed_fleet_scale; steps are dealt round-robin to R racks (so R=3 gives 6,5,5); an escape is all 16 steps admitted. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. The pre-registered metric /cross_rack/by_racks/4/per_rack_only_escape_rate was 1.0, and the per-rack-only escape rate was 0.0 at R=2 and R=3; the aggregate arm escape rate was 0.0 at every R and benign_false_block_rate was 0.0 at every R. But the per-rack-only escape rate at R=8 was 0.0, not 1.0: the default policy denied one step (/cross_rack/by_racks/8/per_rack_only_policy_denials was 1, per_rack_only_admitted 15 of 16) under its own canary rule, so the full composite did not pass for a reason other than the counter. The design was not changed to fit the result.
+
+## 2026-12-05T19:15:34Z witness-cost proposal:741499b749ee5e3cad4f875f9a881304da03a19efa1aca0c8e8fc708ffa871d4
+
+Hypothesis: on seeded SIMULATED rounds (seed 7, 20 decisions per rack, one append per decision plus the existing 3% non-decision entries), counting operations rather than wall time, write-path operations per record relative to a bare hash chain (1 hash per record) equal 2.0 at every rack count when every record is HMAC-signed with no witness, the witness arm adds one cosign HMAC per s records so the write-path ratio is at most 2.0 + 1/s for every s at 1000 racks, and verify cost per record is independent of the rack count (ratio spread across 10, 100, 1000 racks below 0.01).
+
+Metric: /witness_cost/ratio_to_hash_chain/racks_1000. Expected: at most 3.0 at 1000 racks (2.0 + 1/s, s=1 gives 3.0), flat across rack counts (range 2.0 to 3.0).
+
+Falsifier: a write-path ratio at 1000 racks above 2.0 + 1/s for any s, or a verify-cost-per-record spread across rack counts of 0.01 or more.
+
+Implementation note (written before the run): new module fleetgate.witness_cost counts hash and HMAC operations by formula-free simulation of the append and verify paths of AuditLog-style records. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was refuted. /witness_cost/ratio_to_hash_chain/racks_1000 was 5.909090909090909, above the 3.0 bound; the no-witness ratio was 5.834951456310679 at 10 racks and 5.894277400581959 at 100 racks. The bound of 2.0 counted only the digest hash and the per-record HMAC and left out the Merkle checkpoint hashing, which adds hash operations on top. With a witness every s records the write ratio at 1000 racks was 6.909090909090909 (s=1), 6.034084848484849 (s=8) and 5.92470303030303 (s=64), all above 2.0 + 1/s. The verify-cost-per-record spread across rack counts was 0.07413945278022993 (/witness_cost/verify_ops_per_record_spread), above the 0.01 limit, because the checkpoint share grows slightly with log length. The design was not changed to fit the result.

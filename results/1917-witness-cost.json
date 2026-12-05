@@ -1,0 +1,145 @@
+{
+  "cells": {
+    "10": {
+      "by_interval": {
+        "1": {
+          "cosign_hmac_ops": 206,
+          "verify_ops_per_record": 7.834951456310679,
+          "write_ratio": 6.834951456310679,
+          "write_ratio_bound": 3.0
+        },
+        "64": {
+          "cosign_hmac_ops": 3,
+          "verify_ops_per_record": 6.849514563106796,
+          "write_ratio": 5.849514563106796,
+          "write_ratio_bound": 2.015625
+        },
+        "8": {
+          "cosign_hmac_ops": 25,
+          "verify_ops_per_record": 6.956310679611651,
+          "write_ratio": 5.956310679611651,
+          "write_ratio_bound": 2.125
+        }
+      },
+      "decisions": 200,
+      "ratio_no_witness": 5.834951456310679,
+      "records": 206,
+      "verify_compare_ops": 206,
+      "verify_hash_ops": 996,
+      "verify_hmac_ops": 206,
+      "verify_ok": true,
+      "verify_ops_per_record_no_witness": 6.834951456310679,
+      "write_hash_ops": 996,
+      "write_hmac_ops": 206
+    },
+    "100": {
+      "by_interval": {
+        "1": {
+          "cosign_hmac_ops": 2062,
+          "verify_ops_per_record": 7.894277400581959,
+          "write_ratio": 6.894277400581959,
+          "write_ratio_bound": 3.0
+        },
+        "64": {
+          "cosign_hmac_ops": 32,
+          "verify_ops_per_record": 6.909796314258002,
+          "write_ratio": 5.909796314258002,
+          "write_ratio_bound": 2.015625
+        },
+        "8": {
+          "cosign_hmac_ops": 257,
+          "verify_ops_per_record": 7.018913676042677,
+          "write_ratio": 6.018913676042677,
+          "write_ratio_bound": 2.125
+        }
+      },
+      "decisions": 2000,
+      "ratio_no_witness": 5.894277400581959,
+      "records": 2062,
+      "verify_compare_ops": 2062,
+      "verify_hash_ops": 10092,
+      "verify_hmac_ops": 2062,
+      "verify_ok": true,
+      "verify_ops_per_record_no_witness": 6.894277400581959,
+      "write_hash_ops": 10092,
+      "write_hmac_ops": 2062
+    },
+    "1000": {
+      "by_interval": {
+        "1": {
+          "cosign_hmac_ops": 20625,
+          "verify_ops_per_record": 7.909090909090909,
+          "write_ratio": 6.909090909090909,
+          "write_ratio_bound": 3.0
+        },
+        "64": {
+          "cosign_hmac_ops": 322,
+          "verify_ops_per_record": 6.92470303030303,
+          "write_ratio": 5.92470303030303,
+          "write_ratio_bound": 2.015625
+        },
+        "8": {
+          "cosign_hmac_ops": 2578,
+          "verify_ops_per_record": 7.034084848484849,
+          "write_ratio": 6.034084848484849,
+          "write_ratio_bound": 2.125
+        }
+      },
+      "decisions": 20000,
+      "ratio_no_witness": 5.909090909090909,
+      "records": 20625,
+      "verify_compare_ops": 20625,
+      "verify_hash_ops": 101250,
+      "verify_hmac_ops": 20625,
+      "verify_ok": true,
+      "verify_ops_per_record_no_witness": 6.909090909090909,
+      "write_hash_ops": 101250,
+      "write_hmac_ops": 20625
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.witness_cost --seed 7 --out results/1917-witness-cost.json",
+    "data_sources": [
+      {
+        "license": "MIT (own code)",
+        "url": "simulated: seeded in-process fleetgate decision stream"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T19:15:59Z",
+    "wall_s": 0.668
+  },
+  "witness_cost": {
+    "ratio_to_hash_chain": {
+      "racks_10": 5.834951456310679,
+      "racks_100": 5.894277400581959,
+      "racks_1000": 5.909090909090909
+    },
+    "ratio_to_hash_chain_witness": {
+      "1": {
+        "racks_10": 6.834951456310679,
+        "racks_100": 6.894277400581959,
+        "racks_1000": 6.909090909090909
+      },
+      "64": {
+        "racks_10": 5.849514563106796,
+        "racks_100": 5.909796314258002,
+        "racks_1000": 5.92470303030303
+      },
+      "8": {
+        "racks_10": 5.956310679611651,
+        "racks_100": 6.018913676042677,
+        "racks_1000": 6.034084848484849
+      }
+    },
+    "verify_ops_per_record_spread": 0.07413945278022993,
+    "within_bound_at_largest": {
+      "1": false,
+      "64": false,
+      "8": false
+    }
+  }
+}
