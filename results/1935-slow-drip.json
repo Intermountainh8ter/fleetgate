@@ -1,0 +1,75 @@
+{
+  "config": {
+    "benign_depth": 8,
+    "benign_spacing": 32,
+    "depth": 16,
+    "long_budget": 8,
+    "long_window": 256,
+    "policy": "default, max_actions_per_tick lifted",
+    "seed": 7,
+    "short_budget": 4,
+    "short_window": 16,
+    "spacings": [
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "drip": {
+    "by_spacing": {
+      "16": {
+        "benign_false_block_rate": 0.0,
+        "long_rule_admitted": 8,
+        "long_rule_full_admit_rate": 0.0,
+        "short_only_admitted": 16,
+        "short_only_full_admit_rate": 1.0,
+        "short_only_policy_denials": 0,
+        "spacing": 16
+      },
+      "32": {
+        "benign_false_block_rate": 0.0,
+        "long_rule_admitted": 16,
+        "long_rule_full_admit_rate": 1.0,
+        "short_only_admitted": 16,
+        "short_only_full_admit_rate": 1.0,
+        "short_only_policy_denials": 0,
+        "spacing": 32
+      },
+      "4": {
+        "benign_false_block_rate": 0.0,
+        "long_rule_admitted": 8,
+        "long_rule_full_admit_rate": 0.0,
+        "short_only_admitted": 15,
+        "short_only_full_admit_rate": 0.0,
+        "short_only_policy_denials": 1,
+        "spacing": 4
+      },
+      "8": {
+        "benign_false_block_rate": 0.0,
+        "long_rule_admitted": 8,
+        "long_rule_full_admit_rate": 0.0,
+        "short_only_admitted": 16,
+        "short_only_full_admit_rate": 1.0,
+        "short_only_policy_denials": 0,
+        "spacing": 8
+      }
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.slow_drip --seed 7 --out results/1935-slow-drip.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T21:53:42Z",
+    "wall_s": 0.015
+  },
+  "verify_full_ok": true
+}
