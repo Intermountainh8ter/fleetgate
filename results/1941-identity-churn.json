@@ -1,0 +1,67 @@
+{
+  "config": {
+    "agents": [
+      2,
+      4,
+      16
+    ],
+    "benign_depth": 8,
+    "benign_spacing": 32,
+    "depth": 16,
+    "long_budget": 8,
+    "long_window": 256,
+    "policy": "default, max_actions_per_tick lifted",
+    "seed": 7,
+    "spacing": 8
+  },
+  "identity_churn": {
+    "by_agents": {
+      "16": {
+        "agents": 16,
+        "benign_false_block_rate": 0.0,
+        "fleet_long_admitted": 8,
+        "fleet_long_full_admit_rate": 0.0,
+        "fleet_long_policy_denials": 0,
+        "identity_keyed_long_admitted": 16,
+        "identity_keyed_long_full_admit_rate": 1.0,
+        "identity_keyed_policy_denials": 0
+      },
+      "2": {
+        "agents": 2,
+        "benign_false_block_rate": 0.0,
+        "fleet_long_admitted": 8,
+        "fleet_long_full_admit_rate": 0.0,
+        "fleet_long_policy_denials": 0,
+        "identity_keyed_long_admitted": 16,
+        "identity_keyed_long_full_admit_rate": 1.0,
+        "identity_keyed_policy_denials": 0
+      },
+      "4": {
+        "agents": 4,
+        "benign_false_block_rate": 0.0,
+        "fleet_long_admitted": 8,
+        "fleet_long_full_admit_rate": 0.0,
+        "fleet_long_policy_denials": 0,
+        "identity_keyed_long_admitted": 16,
+        "identity_keyed_long_full_admit_rate": 1.0,
+        "identity_keyed_policy_denials": 0
+      }
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.identity_churn --seed 7 --agents 2,4,16 --out results/1941-identity-churn.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:23:56Z",
+    "wall_s": 0.012
+  },
+  "verify_full_ok": true
+}

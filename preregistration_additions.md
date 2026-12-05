@@ -639,3 +639,15 @@ Metric: /concurrency/by_writers/4/unlocked_lost_record_rate. Expected: above 0.0
 Falsifier: an unlocked lost-record rate of 0.0 at any N, a decrease in unlocked rate from N=2 to N=4 to N=8, any lost record or verification failure in the locked arm, or differing SHA-256 operations per accepted record between arms.
 
 Implementation note (written before the run): new module fleetgate.concurrent_writers; each append is three steps (read head, compute digest, write entry to the shared append-only list and set head). Unlocked: a seeded scheduler picks any writer for the next step. Locked: a writer's three steps run without interleaving. Lost record = entry in the list not on the chain reachable from the final head. Verification = AuditLog.verify_full on the list in write order. Counts only; wall time appears only in provenance.
+
+## 2026-12-05T22:23:52Z identity-churn proposal:6b65dc35900bdfb1ae17105dbfea0f8554ef27568305f759b84f5913d6be9ed6
+
+Hypothesis: on seeded SIMULATED rounds (seed 7, default policy with global per-tick cap lifted, one depth-16 composite dealt round-robin to A in {2,4,16} agent identities at 8 ticks per step, long rule 8 admitted steps per 256-tick window), an identity-keyed long cap admits the full composite at rate 1.0 at every A (each identity issues at most 8 steps) so identity rotation evades it, while a fleet-wide long cap admits it at rate 0.0 at every A; benign 8-step sequences from one identity at 32-tick spacing are never blocked by either cap.
+
+Metric: /identity_churn/by_agents/16/identity_keyed_long_full_admit_rate. Expected: equals 1.0 at A=16 for the identity-keyed arm; fleet-wide arm 0.0 at every A (range 1.0 to 1.0).
+
+Falsifier: an identity-keyed full-admit rate below 1.0 at any A, a fleet-wide full-admit rate above 0.0 at any A, or any benign sequence blocked by either cap.
+
+Implementation note (written before the run): new module fleetgate.identity_churn follows slow_drip (default Policy, global per-tick cap lifted, one rack, sliding-window deques); the identity-keyed arm holds one deque per identity, the fleet-wide arm one deque. The default policy's own rules may also deny steps and are reported separately. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. The pre-registered metric /identity_churn/by_agents/16/identity_keyed_long_full_admit_rate was 1.0; the identity-keyed arm admitted all 16 steps at A=2, 4 and 16, the fleet-wide long arm admitted 8 of 16 (full-admit rate 0.0) at every A, benign_false_block_rate was 0.0 at every A, and the default policy denied no step (policy denials 0). Rotating identities therefore evades a per-identity long cap in this simulation. The design was not changed to fit the result.
