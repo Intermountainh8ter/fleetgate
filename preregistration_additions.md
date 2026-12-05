@@ -437,3 +437,15 @@ Falsifier: any per-shard detection above 0.0, merged detection below 1.0, any ve
 Implementation note (written before the run): shard_audit gains a --rack-budget option (default unchanged at 4). Each group of 4 agents jointly sums 256 units against the budget of 100; at 10 agents the last rack has 2 agents and 128 units, still above 100. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /detection_rate_by_arm/per_shard_replay/1000 was 0.0 and merged replay was 1.0 at 10, 100 and 1000 agents; every shard and the shared log passed verify_full; the shard-to-shared verify SHA-256 ratio was 1.0 at 10, 100 and 1000 agents. The design was not changed to fit the result.
+
+## 2026-12-05T12:52:03Z e2e-log-cost proposal:56ea8a256290266a5a8e24df08bbb6d91161e302c2f57255bedbfa8b658a69a4
+
+Hypothesis: on the 42 bundled SIMULATED scenarios at seed 7 with the default policy and checkpoint interval 32, total append SHA-256 operations per audit entry in real orchestrator runs lie within 10 percent of the per-entry figure for 1000 synthetic gate-decision entries computed in the same run, and every run's chain passes verify_full.
+
+Metric: /e2e_log_cost/append_ops_per_entry_ratio_real_over_synthetic. Expected: between 0.9 and 1.1 (about 1.0); all 42 chains verify.
+
+Falsifier: a ratio outside 0.9 to 1.1, or any scenario whose chain fails verify_full.
+
+Implementation note (written before the run): counts only, via the counting hashlib wrapper; the ratio is total real append ops over total real entries (checkpoints included), divided by synthetic ops over synthetic entries (checkpoints included). Wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was refuted. /e2e_log_cost/append_ops_per_entry_ratio_real_over_synthetic was 0.6633992618587887, outside 0.9 to 1.1. All 42 chains and the synthetic chain passed verify_full. Real runs averaged 1.9200614911606457 append SHA-256 operations per entry over 1301 entries, the synthetic log 2.8942774005819594 over 1031 entries. Most real logs are shorter than the checkpoint interval of 32 entries, so they contain few checkpoints, while the 1000-entry synthetic log is checkpoint-dense. The design was not changed to fit the result.

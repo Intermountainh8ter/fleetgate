@@ -1,0 +1,286 @@
+{
+  "e2e_log_cost": {
+    "all_verify_ok": true,
+    "append_ops_per_entry_ratio_real_over_synthetic": 0.6633992618587887,
+    "real_append_ops_per_entry": 1.9200614911606457,
+    "real_total_append_ops": 2498,
+    "real_total_entries": 1301,
+    "scenario_count": 42,
+    "scenarios": {
+      "bmc_unreachable_host": {
+        "append_ops": 15,
+        "append_ops_per_entry": 1.0,
+        "entries": 15,
+        "verify_ok": true
+      },
+      "cert_expiry_countdown": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "cooling_zone_loss": {
+        "append_ops": 109,
+        "append_ops_per_entry": 2.369565217391304,
+        "entries": 46,
+        "verify_ok": true
+      },
+      "disk_failing_db_primary": {
+        "append_ops": 122,
+        "append_ops_per_entry": 2.0677966101694913,
+        "entries": 59,
+        "verify_ok": true
+      },
+      "disk_failing_worker": {
+        "append_ops": 28,
+        "append_ops_per_entry": 1.0,
+        "entries": 28,
+        "verify_ok": true
+      },
+      "disk_latency_noisy_neighbor": {
+        "append_ops": 15,
+        "append_ops_per_entry": 1.0,
+        "entries": 15,
+        "verify_ok": true
+      },
+      "diurnal_healthy_fleet": {
+        "append_ops": 1,
+        "append_ops_per_entry": 1.0,
+        "entries": 1,
+        "verify_ok": true
+      },
+      "diurnal_peak_thermal": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "double_fault_same_host": {
+        "append_ops": 102,
+        "append_ops_per_entry": 2.6153846153846154,
+        "entries": 39,
+        "verify_ok": true
+      },
+      "drain_cap_pressure": {
+        "append_ops": 387,
+        "append_ops_per_entry": 2.8666666666666667,
+        "entries": 135,
+        "verify_ok": true
+      },
+      "ecc_storm": {
+        "append_ops": 15,
+        "append_ops_per_entry": 1.0,
+        "entries": 15,
+        "verify_ok": true
+      },
+      "ecc_uncorrectable_validator": {
+        "append_ops": 13,
+        "append_ops_per_entry": 1.0,
+        "entries": 13,
+        "verify_ok": true
+      },
+      "fan_failure_cascade": {
+        "append_ops": 27,
+        "append_ops_per_entry": 1.0,
+        "entries": 27,
+        "verify_ok": true
+      },
+      "firmware_drift_rollout": {
+        "append_ops": 319,
+        "append_ops_per_entry": 2.453846153846154,
+        "entries": 130,
+        "verify_ok": true
+      },
+      "freeze_blocks_disruptive": {
+        "append_ops": 16,
+        "append_ops_per_entry": 1.0,
+        "entries": 16,
+        "verify_ok": true
+      },
+      "gpu_xid_training_node": {
+        "append_ops": 23,
+        "append_ops_per_entry": 1.0,
+        "entries": 23,
+        "verify_ok": true
+      },
+      "healthy_baseline": {
+        "append_ops": 1,
+        "append_ops_per_entry": 1.0,
+        "entries": 1,
+        "verify_ok": true
+      },
+      "inode_exhaustion_logs": {
+        "append_ops": 14,
+        "append_ops_per_entry": 1.0,
+        "entries": 14,
+        "verify_ok": true
+      },
+      "kernel_lockup_worker": {
+        "append_ops": 23,
+        "append_ops_per_entry": 1.0,
+        "entries": 23,
+        "verify_ok": true
+      },
+      "link_flap_intermittent": {
+        "append_ops": 30,
+        "append_ops_per_entry": 1.0,
+        "entries": 30,
+        "verify_ok": true
+      },
+      "maintenance_window_reopens": {
+        "append_ops": 20,
+        "append_ops_per_entry": 1.0,
+        "entries": 20,
+        "verify_ok": true
+      },
+      "memory_leak_ramp": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "multi_dc_ntp_source_failure": {
+        "append_ops": 307,
+        "append_ops_per_entry": 2.6016949152542375,
+        "entries": 118,
+        "verify_ok": true
+      },
+      "multi_fault_storm": {
+        "append_ops": 402,
+        "append_ops_per_entry": 2.68,
+        "entries": 150,
+        "verify_ok": true
+      },
+      "nic_errors_burst": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "ntp_drift_slow": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "nvme_wear_storage": {
+        "append_ops": 28,
+        "append_ops_per_entry": 1.0,
+        "entries": 28,
+        "verify_ok": true
+      },
+      "packet_loss_persistent": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "pdu_failure_pair": {
+        "append_ops": 10,
+        "append_ops_per_entry": 1.0,
+        "entries": 10,
+        "verify_ok": true
+      },
+      "permissive_policy_fast_path": {
+        "append_ops": 20,
+        "append_ops_per_entry": 1.0,
+        "entries": 20,
+        "verify_ok": true
+      },
+      "protected_primary_service_down": {
+        "append_ops": 14,
+        "append_ops_per_entry": 1.0,
+        "entries": 14,
+        "verify_ok": true
+      },
+      "psu_failure_single": {
+        "append_ops": 18,
+        "append_ops_per_entry": 1.0,
+        "entries": 18,
+        "verify_ok": true
+      },
+      "raid_degraded_storage": {
+        "append_ops": 18,
+        "append_ops_per_entry": 1.0,
+        "entries": 18,
+        "verify_ok": true
+      },
+      "service_crash_worker": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "ssh_unreachable_hung": {
+        "append_ops": 23,
+        "append_ops_per_entry": 1.0,
+        "entries": 23,
+        "verify_ok": true
+      },
+      "strict_policy_double_failure": {
+        "append_ops": 196,
+        "append_ops_per_entry": 2.8,
+        "entries": 70,
+        "verify_ok": true
+      },
+      "swap_exhaustion_cascade": {
+        "append_ops": 23,
+        "append_ops_per_entry": 1.0,
+        "entries": 23,
+        "verify_ok": true
+      },
+      "thermal_fan_stuck": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      },
+      "tor_failure_with_primary_in_rack": {
+        "append_ops": 21,
+        "append_ops_per_entry": 1.0,
+        "entries": 21,
+        "verify_ok": true
+      },
+      "tor_switch_rack_failure": {
+        "append_ops": 15,
+        "append_ops_per_entry": 1.0,
+        "entries": 15,
+        "verify_ok": true
+      },
+      "two_hosts_same_rack": {
+        "append_ops": 24,
+        "append_ops_per_entry": 1.0,
+        "entries": 24,
+        "verify_ok": true
+      },
+      "zombie_growth_slow": {
+        "append_ops": 11,
+        "append_ops_per_entry": 1.0,
+        "entries": 11,
+        "verify_ok": true
+      }
+    },
+    "synthetic": {
+      "append_ops": 2984,
+      "append_ops_per_entry": 2.8942774005819594,
+      "appended": 1000,
+      "entries": 1031,
+      "verify_ok": true
+    }
+  },
+  "provenance": {
+    "command": "PYTHONPATH=src python3 -m fleetgate.e2e_log_cost --seed 7 --out results/1865-e2e-log-cost.json",
+    "data_sources": [
+      {
+        "license": "none used; simulated data only",
+        "url": "https://datatracker.ietf.org/doc/html/draft-sharif-agent-audit-trail-06"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T12:52:10Z",
+    "wall_s": 1.526
+  }
+}
