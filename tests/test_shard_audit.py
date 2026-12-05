@@ -36,3 +36,12 @@ def test_requests_option_changes_shard_length():
     assert row["shared_entries"] > 8 * 40
     assert row["per_shard_rate"] == 1.0 and row["merged_rate"] == 1.0
     assert row["shard_verify_ok"] and row["shared_verify_ok"]
+
+
+def test_rack_budget_option_isolates_collusion_at_long_shards():
+    from fleetgate.shard_audit import simulate
+    out = simulate(7, sizes=(8,), requests=64, budget=100)
+    assert out["config"]["rack_budget"] == 100
+    row = out["per_fleet_size"]["8"]
+    assert row["per_shard_rate"] == 0.0 and row["merged_rate"] == 1.0
+    assert row["shard_verify_ok"] and row["shared_verify_ok"]

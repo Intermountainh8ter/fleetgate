@@ -425,3 +425,15 @@ Falsifier: a shard-to-shared verify SHA-256 ratio outside 0.9 to 1.1 at 100 or 1
 Implementation note (written before the run): the existing shard_audit module is reused with a --requests option; counts only, no wall time outside provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the primary metric held, but the detection part of the hypothesis was refuted. /verify_ops_ratio_shard_to_shared/1000 was 1.0, and the ratio was 1.0 at 10 and 100 agents. Per-shard replay detection was 1.0 at 10, 100 and 1000 agents, not 0.0, because with 64 requests of 1 unit each agent's own log alone sums to 64 units, above the rack budget of 4, so a single shard flags its rack without any cross-agent summation; the design no longer isolates collusion. The design was not changed to fit the result.
+
+## 2026-12-05T11:35:36Z shard-audit-budget100 proposal:a388a5bc9fee7c2a076751e7bbae551e0c46ccac05110fba1e78b01c51623340
+
+Hypothesis: on seeded SIMULATED fleets (seed 7, 10, 100 and 1000 agents, 64 requests of 1 unit per agent, groups of 4 agents per rack, rack budget 100 units so each agent alone sums to 64 units), per-shard replay detects 0.0 of the cross-agent overdraws while merged replay detects 1.0, every shard and the shared log pass verify_full, and the shard-to-shared verify SHA-256 ratio lies in [0.9, 1.1] at 100 and 1000 agents.
+
+Metric: /detection_rate_by_arm/per_shard_replay/1000. Expected: 0.0 at 1000 agents, merged replay 1.0, verify ratio between 0.9 and 1.1.
+
+Falsifier: any per-shard detection above 0.0, merged detection below 1.0, any verify_full failure, or a shard-to-shared verify SHA-256 ratio outside 0.9 to 1.1 at 100 or 1000 agents.
+
+Implementation note (written before the run): shard_audit gains a --rack-budget option (default unchanged at 4). Each group of 4 agents jointly sums 256 units against the budget of 100; at 10 agents the last rack has 2 agents and 128 units, still above 100. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /detection_rate_by_arm/per_shard_replay/1000 was 0.0 and merged replay was 1.0 at 10, 100 and 1000 agents; every shard and the shared log passed verify_full; the shard-to-shared verify SHA-256 ratio was 1.0 at 10, 100 and 1000 agents. The design was not changed to fit the result.

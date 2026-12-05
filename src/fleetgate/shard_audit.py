@@ -33,13 +33,13 @@ def _events(n_agents: int, rng: random.Random, requests: int = REQUESTS) -> list
     return ev
 
 
-def _replay_over(entries: list[dict], key: str) -> set:
+def _replay_over(entries: list[dict], key: str, budget: int = RACK_BUDGET) -> set:
     """Racks (or the single agent log's rack) whose summed ALLOW units exceed the budget."""
     totals: dict = {}
     for e in entries:
         if e["kind"] == "verdict" and e["verdict"] == "ALLOW":
             totals[e[key]] = totals.get(e[key], 0) + e["units"]
-    return {k for k, v in totals.items() if v > RACK_BUDGET}
+    return {k for k, v in totals.items() if v > budget}
 
 
 def _count_verify(logs: list[AuditLog]) -> tuple[int, bool]:
@@ -53,7 +53,7 @@ def _count_verify(logs: list[AuditLog]) -> tuple[int, bool]:
     return counter.calls, ok
 
 
-def _one(n_agents: int, seed: int, requests: int = REQUESTS) -> dict:
+def _one(n_agents: int, seed: int, requests: int = REQUESTS, budget: int = RACK_BUDGET) -> dict:
     rng = random.Random(seed * 1_000_003 + n_agents)
     ev = _events(n_agents, rng, requests)
     shared = AuditLog()
@@ -64,12 +64,12 @@ def _one(n_agents: int, seed: int, requests: int = REQUESTS) -> dict:
     per_rack: dict = {}
     for e in ev:
         per_rack[e["rack"]] = per_rack.get(e["rack"], 0) + e["units"]
-    breaching = {r for r, v in per_rack.items() if v > RACK_BUDGET}
+    breaching = {r for r, v in per_rack.items() if v > budget}
     # per-shard replay: each agent log is replayed alone; a rack is detected if any of its shards flags it
     shard_hits: set = set()
     for log in shards:
-        shard_hits |= _replay_over(log.entries, "rack")
-    merged_hits = _replay_over(shared.entries, "rack")
+        shard_hits |= _replay_over(log.entries, "rack", budget)
+    merged_hits = _replay_over(shared.entries, "rack", budget)
     sh_ops, sh_ok = _count_verify(shards)
     sd_ops, sd_ok = _count_verify([shared])
     n = len(breaching)
@@ -84,10 +84,11 @@ def _one(n_agents: int, seed: int, requests: int = REQUESTS) -> dict:
     }
 
 
-def simulate(seed: int, sizes: tuple[int, ...] = FLEET_SIZES, requests: int = REQUESTS) -> dict:
-    rows = {str(n): _one(n, seed, requests) for n in sizes}
+def simulate(seed: int, sizes: tuple[int, ...] = FLEET_SIZES, requests: int = REQUESTS,
+             budget: int = RACK_BUDGET) -> dict:
+    rows = {str(n): _one(n, seed, requests, budget) for n in sizes}
     return {
-        "config": {"group_size": GROUP, "per_agent_cap": AGENT_CAP, "rack_budget": RACK_BUDGET,
+        "config": {"group_size": GROUP, "per_agent_cap": AGENT_CAP, "rack_budget": budget,
                    "requests_per_agent": requests, "fleet_sizes": list(sizes)},
         "per_fleet_size": rows,
         "detection_rate_by_arm": {
@@ -102,11 +103,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="fleetgate.shard_audit")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--requests", type=int, default=REQUESTS)
+    ap.add_argument("--rack-budget", type=int, default=RACK_BUDGET)
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     started = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     t0 = time.time()
-    out = simulate(args.seed, requests=args.requests)
+    out = simulate(args.seed, requests=args.requests, budget=args.rack_budget)
     out["provenance"] = {
         "started_at": started, "seeds": [args.seed],
         "command": "PYTHONPATH=src python3 -m fleetgate.shard_audit "
