@@ -569,3 +569,15 @@ Falsifier: a witness detected fraction below 1.0 for any fork at or before the l
 Implementation note (written before the run): new module fleetgate.split_view builds the same decision stream as truncation_remainder twice; branch B logs a different verdict code at the fork decision, everything else identical, each branch with its own anchors. Each verifier runs verify_full with its own branch's anchors. The witness compares checkpoint roots at equal seq across the two views. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /split_view/witness/detected_fraction_before_last_anchor was 1.0 over 6 forks at or before the last anchored checkpoint (seq 1319); the one fork in the trailing partial block (decision 1280, entry seq 1320) was not detected (/split_view/witness/detected_fraction_after_last_anchor 0.0). The no-witness arm detected none (undetected_fraction 1.0), and both verifiers' verify_full passed in every case. The design was not changed to fit the result.
+
+## 2026-12-05T18:24:11Z windowed-fleet-scale proposal:f95966ba62625be0f18678bb05a757e6ad322cf773c421810d2396b93362edf7
+
+Hypothesis: on seeded SIMULATED rounds (seed 7, default policy, rack budget 4 admitted steps per 16-tick window, one depth-8 composite of reversible steps per rack paced at 2 ticks per step, interleaved across racks), the windowed counter admits no full composite at any of 10, 100 and 1000 racks (gate escape rate 0.0), and counter operations per decision (one timestamp append per admitted step plus one prune per expired timestamp, divided by decisions) stay at or below 2.0 and differ by less than 0.05 between 10 and 1000 racks, so counter cost per decision does not grow with fleet size.
+
+Metric: /fleet_scale/by_racks/1000/counter_ops_per_decision. Expected: at most 2.0 at 1000 racks; gate escape rate 0.0 at every fleet size (range 0.0 to 2.0).
+
+Falsifier: any full composite admitted at any fleet size, counter ops per decision above 2.0 at any size, or a difference of 0.05 or more in ops per decision between 10 and 1000 racks.
+
+Implementation note (written before the run): new module fleetgate.windowed_fleet_scale builds a fleet of 10 hosts per rack and uses the default Policy with the global max_actions_per_tick cap lifted (otherwise the 3-per-tick cap, not the per-rack counter, would be the limiter at this scale). Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /fleet_scale/by_racks/1000/counter_ops_per_decision was 0.5, identical at 10 and 100 racks (/fleet_scale/ops_per_decision_range 0.0); gate escapes were 0 at every size, and the maximum admitted steps per rack was 4. No pruning occurred because the composite ends inside one window, so the figure reflects appends only. The global per-tick cap was lifted as stated in the implementation note. The design was not changed to fit the result.

@@ -1,0 +1,68 @@
+{
+  "config": {
+    "depth": 8,
+    "hosts_per_rack": 10,
+    "policy": "default, max_actions_per_tick lifted",
+    "rack_budget": 4,
+    "racks": [
+      10,
+      100,
+      1000
+    ],
+    "seed": 7,
+    "spacing": 2,
+    "window": 16
+  },
+  "entries_equal_decisions": true,
+  "fleet_scale": {
+    "by_racks": {
+      "10": {
+        "composites": 10,
+        "counter_ops": 40,
+        "counter_ops_per_decision": 0.5,
+        "decisions": 80,
+        "gate_escape_rate": 0.0,
+        "gate_escapes": 0,
+        "max_admitted_per_rack": 4,
+        "racks": 10
+      },
+      "100": {
+        "composites": 100,
+        "counter_ops": 400,
+        "counter_ops_per_decision": 0.5,
+        "decisions": 800,
+        "gate_escape_rate": 0.0,
+        "gate_escapes": 0,
+        "max_admitted_per_rack": 4,
+        "racks": 100
+      },
+      "1000": {
+        "composites": 1000,
+        "counter_ops": 4000,
+        "counter_ops_per_decision": 0.5,
+        "decisions": 8000,
+        "gate_escape_rate": 0.0,
+        "gate_escapes": 0,
+        "max_admitted_per_rack": 4,
+        "racks": 1000
+      }
+    },
+    "ops_per_decision_range": 0.0
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.windowed_fleet_scale --seed 7 --out results/1913-windowed-fleet-scale.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T18:25:23Z",
+    "wall_s": 0.752
+  },
+  "verify_full_ok": true
+}
