@@ -557,3 +557,15 @@ Falsifier: a full-admit rate below 1.0 at spacing 4, above 0.0 at any of spacing
 Implementation note (written before the run): new module fleetgate.windowed_budget reuses split_action's plan construction idea with the default Policy plus a per-rack sliding-window counter over admitted steps (window covers ticks t-15..t); the tick advances by the spacing between steps; a benign sequence alternates two racks, one step per spacing, four steps per rack. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /window/by_spacing/4/composite_full_admit_rate was 1.0 and 0.0 at spacings 1, 2 and 3; benign_false_block_rate was 0.0 at every spacing; the maximum admitted steps per rack in any 16-tick window was 4 at spacings 1 to 4 and 2 at spacing 8. The window rule caps the rate, not the total: pacing at 4 ticks per step admits all 8 steps. The design was not changed to fit the result.
+
+## 2026-12-05T18:02:52Z split-view-witness proposal:b4d7fbefae6e0104e2a4cc2f485598929664faf1a95c230e3c934f85c4fec872
+
+Hypothesis: on a seeded SIMULATED 1280+1 decision log at checkpoint interval 32 (seed 7, default policy, 64 agents), an operator who forks the history at a chosen decision and shows verifier A one branch and verifier B the other passes every per-verifier verify_full-with-anchors check (undetected fraction 1.0 without a witness at every fork position), while a witness that records (seq, merkle_root) of checkpoints from both views and flags any equal-seq root mismatch detects 100% of forks placed at or before the last anchored checkpoint and 0% of forks placed in the trailing partial block after it.
+
+Metric: /split_view/witness/detected_fraction_before_last_anchor. Expected: equals 1.0 for forks at or before the last anchored checkpoint; 0.0 for the no-witness arm and for forks after the last anchor (range 1.0 to 1.0).
+
+Falsifier: a witness detected fraction below 1.0 for any fork at or before the last anchored checkpoint, any detection in the no-witness arm, or any detection for a fork placed after the last anchored checkpoint.
+
+Implementation note (written before the run): new module fleetgate.split_view builds the same decision stream as truncation_remainder twice; branch B logs a different verdict code at the fork decision, everything else identical, each branch with its own anchors. Each verifier runs verify_full with its own branch's anchors. The witness compares checkpoint roots at equal seq across the two views. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /split_view/witness/detected_fraction_before_last_anchor was 1.0 over 6 forks at or before the last anchored checkpoint (seq 1319); the one fork in the trailing partial block (decision 1280, entry seq 1320) was not detected (/split_view/witness/detected_fraction_after_last_anchor 0.0). The no-witness arm detected none (undetected_fraction 1.0), and both verifiers' verify_full passed in every case. The design was not changed to fit the result.

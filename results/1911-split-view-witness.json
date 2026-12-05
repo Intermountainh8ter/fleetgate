@@ -1,0 +1,140 @@
+{
+  "config": {
+    "agents": 64,
+    "decisions": 1281,
+    "forks": [
+      0,
+      1,
+      31,
+      32,
+      640,
+      1279,
+      1280
+    ],
+    "hosts": 40,
+    "interval": 32,
+    "policy": "default",
+    "seed": 7
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.split_view --seed 7 --interval 32 --out results/1911-split-view-witness.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T18:04:03Z",
+    "wall_s": 0.86
+  },
+  "split_view": {
+    "by_fork": {
+      "0": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 0,
+        "fork_entry_seq": 0,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 32,
+        "witness_flagged_seqs": 40
+      },
+      "1": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 1,
+        "fork_entry_seq": 1,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 32,
+        "witness_flagged_seqs": 40
+      },
+      "1279": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 1279,
+        "fork_entry_seq": 1318,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 1319,
+        "witness_flagged_seqs": 1
+      },
+      "1280": {
+        "at_or_before_last_anchor": false,
+        "branches_differ": true,
+        "fork_decision": 1280,
+        "fork_entry_seq": 1320,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": false,
+        "witness_first_flag_seq": null,
+        "witness_flagged_seqs": 0
+      },
+      "31": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 31,
+        "fork_entry_seq": 31,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 32,
+        "witness_flagged_seqs": 40
+      },
+      "32": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 32,
+        "fork_entry_seq": 33,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 65,
+        "witness_flagged_seqs": 39
+      },
+      "640": {
+        "at_or_before_last_anchor": true,
+        "branches_differ": true,
+        "fork_decision": 640,
+        "fork_entry_seq": 660,
+        "last_anchor_seq": 1319,
+        "no_witness_detected": false,
+        "verifier_a_verifies": true,
+        "verifier_b_verifies": true,
+        "witness_detected": true,
+        "witness_first_flag_seq": 692,
+        "witness_flagged_seqs": 20
+      }
+    },
+    "no_witness": {
+      "detected_fraction_after_last_anchor": 0.0,
+      "detected_fraction_before_last_anchor": 0.0,
+      "undetected_fraction": 1.0
+    },
+    "witness": {
+      "detected_fraction_after_last_anchor": 0.0,
+      "detected_fraction_before_last_anchor": 1.0,
+      "forks_after_last_anchor": 1,
+      "forks_before_last_anchor": 6
+    }
+  }
+}
