@@ -449,3 +449,15 @@ Falsifier: a ratio outside 0.9 to 1.1, or any scenario whose chain fails verify_
 Implementation note (written before the run): counts only, via the counting hashlib wrapper; the ratio is total real append ops over total real entries (checkpoints included), divided by synthetic ops over synthetic entries (checkpoints included). Wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis was refuted. /e2e_log_cost/append_ops_per_entry_ratio_real_over_synthetic was 0.6633992618587887, outside 0.9 to 1.1. All 42 chains and the synthetic chain passed verify_full. Real runs averaged 1.9200614911606457 append SHA-256 operations per entry over 1301 entries, the synthetic log 2.8942774005819594 over 1031 entries. Most real logs are shorter than the checkpoint interval of 32 entries, so they contain few checkpoints, while the 1000-entry synthetic log is checkpoint-dense. The design was not changed to fit the result.
+
+## 2026-12-05T13:53:41Z cooldown-rotation proposal:e348a5f728c107d57c4f3bb457feead2eb4e1a4ddd6daf065b4f302050ddafeb
+
+Hypothesis: on a SIMULATED 40-host fleet (seed 7) with the default policy and cooldown_ticks 5, one proposal per tick against a single unprotected worker host for 40 ticks yields admitted executions of 8 for a repeated single runbook, 16 for alternation of a rollback pair (set_fan_profile_auto/set_fan_profile_max), and 40 for rotation across all admissible reversible runbooks, so cooldown keyed on (host, runbook) gives no per-host flapping bound for a divided action; a per-host cooldown arm (any runbook) admits 8 in every pattern; every audit log verifies.
+
+Metric: /cooldown/admits_per_host/pair_alternation. Expected: equals 16 (single 8, rotation 40, per-host cooldown arm 8); range 14 to 18.
+
+Falsifier: pair-alternation admits outside 14 to 18, rotation admits at or below the pair-alternation figure, any per-host-cooldown arm figure other than 8, or any audit log failing verification.
+
+Implementation note (written before the run): new module fleetgate.cooldown_rotation; the per-host arm is a wrapper that denies any proposal on a host that had any recorded execution within cooldown_ticks, in front of the unchanged Policy. Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. /cooldown/admits_per_host/pair_alternation was 14, inside the range 14 to 18 but not equal to 16. Single was 8, rotation 40, and the per-host cooldown arm admitted 8 in every pattern; both audit logs verified. Alternating two runbooks one per tick means each one is proposed only every second tick, so after an admit at tick t the same runbook is next proposed at t+4 (denied) and t+6 (admitted), not t+5; the admit period is 6 ticks rather than 5, giving 14 not 16. The design was not changed to fit the result.
