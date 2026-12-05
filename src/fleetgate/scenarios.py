@@ -174,9 +174,8 @@ def _check_event(ev: dict[str, Any], scen: str) -> None:
         bad = [f for f in ev.get("faults", []) if f not in FAULT_SPECS]
         if bad:
             raise ValueError(f"scenario {scen!r}: unknown faults {bad}")
-    elif t == "clear":
-        if "host" not in ev or "fault" not in ev:
-            raise ValueError(f"scenario {scen!r}: clear needs host and fault")
+    elif t == "clear" and ("host" not in ev or "fault" not in ev):
+        raise ValueError(f"scenario {scen!r}: clear needs host and fault")
 
 
 # --------------------------------------------------------------------------------------------

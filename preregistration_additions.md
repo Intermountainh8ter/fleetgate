@@ -377,3 +377,15 @@ Falsifier: full-scan records scanned below 20000 at 1000 agents, index records s
 Implementation note (written before the run): counts only, no wall-clock. Full scan is verify_full over the whole log plus a filter on agent; its SHA-256 count is measured with the counting hashlib wrapper from audit_suffix. The index arm looks up the agent's entry positions and verifies each record with the Merkle-proof reconstruction from audit_fleet_cost (prover trees warmed outside the count). Each agent submits exactly 20 decisions in seeded shuffled order; a seeded sample of queried agents is used per fleet size.
 
 Outcome note (written after the run, not part of the pre-registration): the primary metric held. /records_scanned_per_query/full_scan/1000 was 20625; the index arm scanned 20.0 records per query at 10, 100 and 1000 agents. Full scan used 60000 SHA-256 operations per query at 1000 agents against 140.0 for the index arm (ratio 428.57142857142856). Both methods returned identical record sets for every queried agent and all verifications passed. The design was not changed to fit the result.
+
+## 2026-12-05T08:29:43Z approval-capacity proposal:ce7bca5484b3240ac598b060b1258c9c4f16c3210643ecf6774c814510ffbed8
+
+Hypothesis: on seeded SIMULATED load (seed 7, fleet sizes 10, 100, 1000, each agent submitting a NEEDS_APPROVAL request per tick with fixed probability to the real ApprovalQueue with page_after_ticks=3 and expire_after_ticks=12, reviewed by a FIFO approver that clears 2 requests per tick), the share of requests that expire unreviewed is 0 at 10 agents and at least 0.5 at 1000 agents, because approver throughput is the binding limit rather than the gate, and no expired request is ever executed.
+
+Metric: /expiry_rate_by_fleet_size/1000. Expected: at least 0.5 (range 0.5 to 1.0); 0 at 10 agents.
+
+Falsifier: expiry rate at 1000 agents below 0.5, or above 0 at 10 agents, or any expired request executed.
+
+Implementation note (written before the run): counts in ticks only, no wall-clock. Arrival probability per agent per tick is 0.05 for 200 ticks; the queue is polled once per tick in insertion order, and the approver only answers during poll, so FIFO holds. "Executed" means status approved; expired requests are checked to never be approved. Wait time is resolved_tick minus opened_tick for approved requests.
+
+Outcome note (written after the run, not part of the pre-registration): the primary metric held. /expiry_rate_by_fleet_size/1000 was 0.9576127161851444; it was 0.0 at 10 agents and 0.5879494655004859 at 100. No expired request was executed. The design was not changed to fit the result. The scenarios.py ruff SIM102 error that failed iteration 1816 was fixed by merging the nested condition; behaviour is unchanged and all 937 tests pass.

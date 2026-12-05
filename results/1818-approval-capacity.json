@@ -1,0 +1,70 @@
+{
+  "config": {
+    "arrival_p_per_agent_tick": 0.05,
+    "capacity_per_tick": 2,
+    "expire_after_ticks": 12,
+    "page_after_ticks": 3,
+    "ticks": 200
+  },
+  "expiry_rate_by_fleet_size": {
+    "10": 0.0,
+    "100": 0.5879494655004859,
+    "1000": 0.9576127161851444
+  },
+  "mean_wait_ticks_by_fleet_size": {
+    "10": 0.020833333333333332,
+    "100": 11.502358490566039,
+    "1000": 11.632075471698114
+  },
+  "no_expired_request_executed": true,
+  "per_fleet_size": {
+    "10": {
+      "approved": 96,
+      "expired": 0,
+      "expired_requests_approved": 0,
+      "expiry_rate": 0.0,
+      "mean_wait_ticks": 0.020833333333333332,
+      "p95_wait_ticks": 0,
+      "paged": 0,
+      "still_pending": 0,
+      "submitted": 96
+    },
+    "100": {
+      "approved": 424,
+      "expired": 605,
+      "expired_requests_approved": 0,
+      "expiry_rate": 0.5879494655004859,
+      "mean_wait_ticks": 11.502358490566039,
+      "p95_wait_ticks": 12,
+      "paged": 1019,
+      "still_pending": 0,
+      "submitted": 1029
+    },
+    "1000": {
+      "approved": 424,
+      "expired": 9579,
+      "expired_requests_approved": 0,
+      "expiry_rate": 0.9576127161851444,
+      "mean_wait_ticks": 11.632075471698114,
+      "p95_wait_ticks": 12,
+      "paged": 9995,
+      "still_pending": 0,
+      "submitted": 10003
+    }
+  },
+  "provenance": {
+    "command": "PYTHONPATH=src python3 -m fleetgate.approval_capacity --seed 7 --out results/1818-approval-capacity.json",
+    "data_sources": [
+      {
+        "license": "MIT (repository code)",
+        "url": "simulated: seeded in-process approval queue, no external data"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T08:30:41Z",
+    "wall_s": 0.527
+  }
+}
