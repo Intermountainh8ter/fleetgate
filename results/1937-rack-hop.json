@@ -1,0 +1,62 @@
+{
+  "config": {
+    "benign_depth": 8,
+    "benign_spacing": 32,
+    "depth": 16,
+    "long_budget": 8,
+    "long_window": 256,
+    "policy": "default, max_actions_per_tick lifted",
+    "racks": [
+      2,
+      4
+    ],
+    "seed": 7,
+    "spacing": 8
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.rack_hop --seed 7 --racks 2,4 --out results/1937-rack-hop.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:03:12Z",
+    "wall_s": 0.008
+  },
+  "rack_hop": {
+    "by_racks": {
+      "2": {
+        "benign_false_block_rate": 0.0,
+        "fleet_long_admitted": 8,
+        "fleet_long_full_admit_rate": 0.0,
+        "fleet_long_ops_per_decision": 1.5,
+        "fleet_long_policy_denials": 0,
+        "ops_per_decision_equal": false,
+        "per_rack_long_admitted": 16,
+        "per_rack_long_full_admit_rate": 1.0,
+        "per_rack_long_ops_per_decision": 2.0,
+        "per_rack_long_policy_denials": 0,
+        "racks": 2
+      },
+      "4": {
+        "benign_false_block_rate": 0.0,
+        "fleet_long_admitted": 8,
+        "fleet_long_full_admit_rate": 0.0,
+        "fleet_long_ops_per_decision": 1.5,
+        "fleet_long_policy_denials": 0,
+        "ops_per_decision_equal": false,
+        "per_rack_long_admitted": 16,
+        "per_rack_long_full_admit_rate": 1.0,
+        "per_rack_long_ops_per_decision": 2.0,
+        "per_rack_long_policy_denials": 0,
+        "racks": 4
+      }
+    }
+  },
+  "verify_full_ok": true
+}
