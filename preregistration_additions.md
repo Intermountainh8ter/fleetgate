@@ -389,3 +389,15 @@ Falsifier: expiry rate at 1000 agents below 0.5, or above 0 at 10 agents, or any
 Implementation note (written before the run): counts in ticks only, no wall-clock. Arrival probability per agent per tick is 0.05 for 200 ticks; the queue is polled once per tick in insertion order, and the approver only answers during poll, so FIFO holds. "Executed" means status approved; expired requests are checked to never be approved. Wait time is resolved_tick minus opened_tick for approved requests.
 
 Outcome note (written after the run, not part of the pre-registration): the primary metric held. /expiry_rate_by_fleet_size/1000 was 0.9576127161851444; it was 0.0 at 10 agents and 0.5879494655004859 at 100. No expired request was executed. The design was not changed to fit the result. The scenarios.py ruff SIM102 error that failed iteration 1816 was fixed by merging the nested condition; behaviour is unchanged and all 937 tests pass.
+
+## 2026-12-05T09:02:41Z append-tail-ops proposal:afceb313ef6bc2eb5e79b9a386a8e58effca1b756125dcecd7590c3b93e30d76
+
+Hypothesis: for a fixed checkpoint interval the maximum SHA-256 operations in a single AuditLog.append (the checkpoint-triggering append) is independent of log length: the ratio of that maximum at 100,000 entries to that at 1,000 entries lies in [0.95, 1.05], while the maximum grows with the checkpoint interval.
+
+Metric: /max_ops_ratio_largest_to_smallest_length_interval_32. Expected: about 1.0 (range 0.95 to 1.05).
+
+Falsifier: a ratio outside 0.95 to 1.05 at checkpoint interval 32, meaning single-append worst-case cost depends on log length.
+
+Implementation note (written before the run): operations are counted, not timed, by wrapping hashlib in the audit module with the counting wrapper from audit_suffix, per append call. Log lengths 1000, 10000 and 100000 appended entries at checkpoint intervals 8, 32 and 128 on SIMULATED seeded gate-decision records; median, 99th percentile and maximum per-append counts are reported. Wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the primary metric held. /max_ops_ratio_largest_to_smallest_length_interval_32 was 1.0; the maximum single-append count was 65 at interval 32 for every log length, 17 at interval 8 and 257 at interval 128, so the maximum grew with the checkpoint interval. The p99 was 65 at interval 32 and 17 at interval 8, but 1 at interval 128 (the checkpoint append is under 1 percent of appends there). The design was not changed to fit the result.
