@@ -629,3 +629,13 @@ Falsifier: a per-rack long full-admit rate below 1.0 at R=2 or R=4, a fleet-wide
 Implementation note (written before the run): new module fleetgate.rack_hop follows cross_rack_split and slow_drip (default Policy, global per-tick cap lifted, sliding-window deques). Counter operations are deque pops, length checks and appends, divided by decisions. The default policy's own rules may also deny steps and are reported separately. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. The pre-registered metric /rack_hop/by_racks/4/per_rack_long_full_admit_rate was 1.0; the per-rack long arm admitted all 16 steps at R=2 and R=4, the fleet-wide long arm admitted 8 of 16 (full-admit rate 0.0) at both, and benign_false_block_rate was 0.0. But counter operations per decision were not identical across arms: 2.0 for the per-rack arm and 1.5 for the fleet-wide arm at both R (/rack_hop/by_racks/4/per_rack_long_ops_per_decision, /rack_hop/by_racks/4/fleet_long_ops_per_decision), because the fleet-wide arm blocks half the steps and so performs no append for them. The design was not changed to fit the result.
+
+## 2026-12-05T22:08:46Z concurrent-writers proposal:ceb71cabcf990d8274f7a90b30dfeabbcf4897c4b8e65ba706c6f497092ebb43
+
+Hypothesis: on seeded SIMULATED schedules (seed 7, 200 records per writer, default AuditLog, steps of each writer's append interleaved by a seeded scheduler), the unlocked arm yields a nonzero lost-record rate and a failing chain verification at every N in {2,4,8} with lost-record rate nondecreasing in N, while the locked arm has lost-record rate 0.0 and passing verification at every N; SHA-256 operations per accepted record are identical across arms.
+
+Metric: /concurrency/by_writers/4/unlocked_lost_record_rate. Expected: above 0.0, at least 0.05 at N=4 (range 0.05 to 1.0); locked arm 0.0 at every N.
+
+Falsifier: an unlocked lost-record rate of 0.0 at any N, a decrease in unlocked rate from N=2 to N=4 to N=8, any lost record or verification failure in the locked arm, or differing SHA-256 operations per accepted record between arms.
+
+Implementation note (written before the run): new module fleetgate.concurrent_writers; each append is three steps (read head, compute digest, write entry to the shared append-only list and set head). Unlocked: a seeded scheduler picks any writer for the next step. Locked: a writer's three steps run without interleaving. Lost record = entry in the list not on the chain reachable from the final head. Verification = AuditLog.verify_full on the list in write order. Counts only; wall time appears only in provenance.

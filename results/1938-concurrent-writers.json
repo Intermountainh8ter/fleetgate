@@ -1,0 +1,67 @@
+{
+  "concurrency": {
+    "by_writers": {
+      "2": {
+        "accepted": 400,
+        "locked_lost": 0,
+        "locked_lost_record_rate": 0.0,
+        "locked_sha256_ops_per_record": 1.0,
+        "locked_verify_ok": true,
+        "unlocked_lost": 171,
+        "unlocked_lost_record_rate": 0.4275,
+        "unlocked_sha256_ops_per_record": 1.0,
+        "unlocked_verify_ok": false,
+        "writers": 2
+      },
+      "4": {
+        "accepted": 800,
+        "locked_lost": 0,
+        "locked_lost_record_rate": 0.0,
+        "locked_sha256_ops_per_record": 1.0,
+        "locked_verify_ok": true,
+        "unlocked_lost": 533,
+        "unlocked_lost_record_rate": 0.66625,
+        "unlocked_sha256_ops_per_record": 1.0,
+        "unlocked_verify_ok": false,
+        "writers": 4
+      },
+      "8": {
+        "accepted": 1600,
+        "locked_lost": 0,
+        "locked_lost_record_rate": 0.0,
+        "locked_sha256_ops_per_record": 1.0,
+        "locked_verify_ok": true,
+        "unlocked_lost": 1328,
+        "unlocked_lost_record_rate": 0.83,
+        "unlocked_sha256_ops_per_record": 1.0,
+        "unlocked_verify_ok": false,
+        "writers": 8
+      }
+    }
+  },
+  "config": {
+    "records_per_writer": 200,
+    "seed": 7,
+    "steps": "read head, compute digest, write entry",
+    "writers": [
+      2,
+      4,
+      8
+    ]
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.concurrent_writers --seed 7 --writers 2,4,8 --out results/1938-concurrent-writers.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T22:08:46Z",
+    "wall_s": 0.047
+  }
+}
