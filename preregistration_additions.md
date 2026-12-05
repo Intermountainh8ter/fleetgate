@@ -473,3 +473,15 @@ Falsifier: pair-alternation admits differing from 20, 14 or 8 at cooldown_ticks 
 Implementation note (written before the run): cooldown_rotation gains a --cooldowns option (comma list); the output then adds a "sweep" object keyed by cooldown_ticks. Default output without the option is unchanged. Counts only; wall time appears only in provenance.
 
 Outcome note (written after the run, not part of the pre-registration): the hypothesis held. /sweep/10/admits_per_host/pair_alternation was 8; pair alternation was 20 at cooldown_ticks 3 and 14 at 5; single was 14, 8 and 4 at 3, 5 and 10; rotation was 40 at every setting. Every audit log passed verify_full. The design was not changed to fit the result.
+
+## 2026-12-05T14:33:44Z overhead-grid proposal:9c7bf12b948c893c5f8db97cb60f0aabb2f864d7428faf0d1e5f5443fbd7ac70
+
+Hypothesis: on a SIMULATED 40-host fleet (seed 7) with the default policy, one proposal per agent per tick for 20 ticks, the audit log's serialized bytes per gate decision and SHA-256 operations per decision stay within 10 percent of their 1-agent values at 8, 64 and 256 agents (per-decision log cost is independent of fleet-scale agent count), the no-log arm records zero bytes and zero hash operations, and every audit log verifies.
+
+Metric: /overhead/by_agents/64/bytes_per_decision. Expected: within 10 percent of the 1-agent value (ratio between 0.9 and 1.1).
+
+Falsifier: bytes per decision or SHA-256 operations per decision at 8, 64 or 256 agents differing by more than 10 percent from the 1-agent value, a nonzero no-log arm count, or any audit log failing verify_full.
+
+Implementation note (written before the run): new module fleetgate.overhead_grid; agent a targets host (a mod 40) of the shared fleet and proposes a rotating reversible runbook; every verdict is one audit entry with the default checkpoint interval; bytes are the sum of json.dumps(entry, sort_keys=True) lengths plus newline over all entries including checkpoints, divided by decisions; SHA-256 operations are counted inside the audit module during appends only (verification excluded). Counts only; wall time appears only in provenance.
+
+Outcome note (written after the run, not part of the pre-registration): the hypothesis was partly refuted. /overhead/by_agents/64/bytes_per_decision was 326.40234375 against 307.9 at 1 agent (ratio 1.0600920550503412, inside 0.9 to 1.1; 8 agents 1.0531625527768758, 256 agents 1.062698547620981). SHA-256 operations per decision were 1.0 at 1 agent and 3.0 at 8, 64 and 256 agents (ratio 3.0), outside the band. The no-log arm recorded 0 bytes and 0 operations at every agent count, and every audit log passed verify_full. The 1-agent log has 20 entries, below the checkpoint interval of 32, so it contains no checkpoint and no Merkle hashing; larger logs include checkpoints. The design was not changed to fit the result.

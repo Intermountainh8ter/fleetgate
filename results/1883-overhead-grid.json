@@ -1,0 +1,110 @@
+{
+  "config": {
+    "agents": [
+      1,
+      8,
+      64,
+      256
+    ],
+    "checkpoint_every": 32,
+    "hosts": 40,
+    "policy": "default",
+    "seed": 7,
+    "ticks": 20
+  },
+  "no_log_arm": {
+    "1": {
+      "bytes": 0,
+      "sha256_ops": 0
+    },
+    "256": {
+      "bytes": 0,
+      "sha256_ops": 0
+    },
+    "64": {
+      "bytes": 0,
+      "sha256_ops": 0
+    },
+    "8": {
+      "bytes": 0,
+      "sha256_ops": 0
+    }
+  },
+  "overhead": {
+    "by_agents": {
+      "1": {
+        "allowed": 20,
+        "bytes": 6158,
+        "bytes_per_decision": 307.9,
+        "decisions": 20,
+        "entries": 20,
+        "sha256_ops": 20,
+        "sha256_ops_per_decision": 1.0,
+        "verify_full_ok": true
+      },
+      "256": {
+        "allowed": 36,
+        "bytes": 1675289,
+        "bytes_per_decision": 327.2048828125,
+        "decisions": 5120,
+        "entries": 5280,
+        "sha256_ops": 15360,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      },
+      "64": {
+        "allowed": 27,
+        "bytes": 417795,
+        "bytes_per_decision": 326.40234375,
+        "decisions": 1280,
+        "entries": 1320,
+        "sha256_ops": 3840,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      },
+      "8": {
+        "allowed": 28,
+        "bytes": 51883,
+        "bytes_per_decision": 324.26875,
+        "decisions": 160,
+        "entries": 165,
+        "sha256_ops": 480,
+        "sha256_ops_per_decision": 3.0,
+        "verify_full_ok": true
+      }
+    },
+    "ratio_to_first": {
+      "1": {
+        "bytes": 1.0,
+        "sha256_ops": 1.0
+      },
+      "256": {
+        "bytes": 1.062698547620981,
+        "sha256_ops": 3.0
+      },
+      "64": {
+        "bytes": 1.0600920550503412,
+        "sha256_ops": 3.0
+      },
+      "8": {
+        "bytes": 1.0531625527768758,
+        "sha256_ops": 3.0
+      }
+    }
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.overhead_grid --seed 7 --ticks 20 --agents 1,8,64,256 --out results/1883-overhead-grid.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T14:33:44Z",
+    "wall_s": 0.352
+  }
+}
