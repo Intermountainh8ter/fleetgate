@@ -1,0 +1,131 @@
+{
+  "checkpoint_concurrency": {
+    "by_writers": {
+      "2": {
+        "accepted": 400,
+        "by_block": {
+          "32": {
+            "block_size": 32,
+            "blocks": 13,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.9675,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 171,
+            "unlocked_sha256_ops_per_record": 2.9675,
+            "unlocked_tainted_block_rate": 1.0,
+            "unlocked_tainted_blocks": 13
+          },
+          "4": {
+            "block_size": 4,
+            "blocks": 100,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.75,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 171,
+            "unlocked_sha256_ops_per_record": 2.75,
+            "unlocked_tainted_block_rate": 0.99,
+            "unlocked_tainted_blocks": 99
+          }
+        },
+        "writers": 2
+      },
+      "4": {
+        "accepted": 800,
+        "by_block": {
+          "32": {
+            "block_size": 32,
+            "blocks": 25,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.96875,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 533,
+            "unlocked_sha256_ops_per_record": 2.96875,
+            "unlocked_tainted_block_rate": 1.0,
+            "unlocked_tainted_blocks": 25
+          },
+          "4": {
+            "block_size": 4,
+            "blocks": 200,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.75,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 533,
+            "unlocked_sha256_ops_per_record": 2.75,
+            "unlocked_tainted_block_rate": 0.985,
+            "unlocked_tainted_blocks": 197
+          }
+        },
+        "writers": 4
+      },
+      "8": {
+        "accepted": 1600,
+        "by_block": {
+          "32": {
+            "block_size": 32,
+            "blocks": 50,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.96875,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 1328,
+            "unlocked_sha256_ops_per_record": 2.96875,
+            "unlocked_tainted_block_rate": 1.0,
+            "unlocked_tainted_blocks": 50
+          },
+          "4": {
+            "block_size": 4,
+            "blocks": 400,
+            "locked_lost": 0,
+            "locked_sha256_ops_per_record": 2.75,
+            "locked_tainted_block_rate": 0.0,
+            "locked_tainted_blocks": 0,
+            "sha256_ops_per_record_diff": 0.0,
+            "unlocked_lost": 1328,
+            "unlocked_sha256_ops_per_record": 2.75,
+            "unlocked_tainted_block_rate": 0.995,
+            "unlocked_tainted_blocks": 398
+          }
+        },
+        "writers": 8
+      }
+    }
+  },
+  "config": {
+    "block": "B consecutive entries of the shared list in write order",
+    "blocks": [
+      4,
+      32
+    ],
+    "records_per_writer": 200,
+    "seed": 7,
+    "writers": [
+      2,
+      4,
+      8
+    ]
+  },
+  "provenance": {
+    "command": "python3 -m fleetgate.checkpoint_concurrency --seed 7 --writers 2,4,8 --blocks 4,32 --out results/1952-checkpoint-concurrency.json",
+    "data_sources": [
+      {
+        "license": "MIT, repo-internal synthetic data",
+        "url": "simulated fleet generated in-repo (seeded)"
+      }
+    ],
+    "hardware": "x86_64 cpu, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-05T23:32:06Z",
+    "wall_s": 0.072
+  }
+}
